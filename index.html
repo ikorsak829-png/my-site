@@ -121,6 +121,26 @@ svg.lc:hover .mxp,svg.lc:has(.pt.act) .mxp{opacity:0}
 .bal{position:relative;overflow:hidden}.bal:after{content:"";position:absolute;right:-40px;top:-50px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.08)}.bal>*{position:relative;z-index:1}
 .cr-n{flex:none;min-width:28px;text-align:right;font-size:12px}
 input,select,textarea{font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{padding:7px 12px;font-size:13px}.chip.on{background:var(--soft2);box-shadow:inset 0 0 0 1.5px var(--ac)}.cd{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.hm{display:flex;align-items:center;gap:2px;margin:3px 0}.hm .hn{flex:none;width:104px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+.hm i{flex:1;height:20px;border-radius:4px;position:relative;cursor:pointer;display:block;font-style:normal}
+.hm.hh i{height:auto;background:none!important;opacity:1!important;font-size:10px;color:var(--mu);text-align:center;cursor:default}
+.hm i:hover:after,.hm i.act:after{content:attr(data-v);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:6px;background:var(--tx);color:var(--card);font-size:11px;font-weight:700;padding:4px 8px;border-radius:8px;white-space:nowrap;z-index:5;pointer-events:none;opacity:1}
+.nb{display:flex;gap:4px;height:160px}
+.nbc{flex:1;position:relative;cursor:pointer}
+.nbc:before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line)}
+.nbc .up{position:absolute;left:14%;right:14%;bottom:50%;background:var(--gr);border-radius:5px 5px 0 0}
+.nbc .dn{position:absolute;left:14%;right:14%;top:50%;background:var(--rd);border-radius:0 0 5px 5px}
+.nbc:hover:after,.nbc.act:after{content:attr(data-v);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:4px;background:var(--tx);color:var(--card);font-size:11px;font-weight:700;padding:4px 8px;border-radius:8px;white-space:nowrap;z-index:5;pointer-events:none}
+.bt4{font-size:12px}.bt4 td,.bt4 th{padding:7px 4px;font-size:12px}
+.bt4 td.wrap{white-space:normal;font-size:12px}
+.sqg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.sqt{aspect-ratio:1/1;background:var(--card);border-radius:20px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--sh);min-width:0}
+.sqt .k{font-size:12px;line-height:1.25}.sqv{font-size:18px;font-weight:700;letter-spacing:-.01em;word-break:break-word}.sqs{font-size:11px}
+.sq{display:grid;grid-template-columns:repeat(2,minmax(0,200px));gap:12px;margin-bottom:12px}
+.sq .c{aspect-ratio:1/1;margin:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px}
+.sq .v{font-size:22px;line-height:1.15}.sqs{font-size:12px;margin-top:4px}
+.bhv .bhi{opacity:0;pointer-events:none}.bhv:hover .bhi,.bhv.act .bhi{opacity:1}
 </style></head><body><div class="w">
 <h1><span class="logo"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/></svg></span>Korsak Capital <span id="sy" class="k" style="font-size:12px;font-weight:400"></span></h1>
 <nav id="nav"></nav><div id="app"></div>
@@ -173,7 +193,8 @@ async function pull(force){
   }catch(e){lastErr=errT(e);sy('⚠️ '+lastErr)}
 }
 const $=s=>document.querySelector(s);
-const today=new Date().toISOString().slice(0,10);
+const ld=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let today=ld();
 const f=n=>(+n||0).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2});
 const r=n=>f(n)+' BYN';
 const p=n=>f(n)+' р.';
@@ -417,7 +438,7 @@ function periodHdr(){
   return `<div class="c per"><div class="seg sm">${[['month','Месяц'],['year','Год']].map(q=>`<button data-m="${q[0]}" class="${st.mode==q[0]?'on':''}">${q[1]}</button>`).join('')}</div>
   <div class="nv"><button class="ar" data-pn="-1" aria-label="Назад">‹</button><button class="pl2" data-pk="1" title="Выбрать период">${lab}</button><button class="ar" data-pn="1" aria-label="Вперёд">›</button></div></div>
   ${st.pk?`<div class="c pk">${inP('a')}</div>`:''}
-  <div class="stt">${[['ov','Обзор'],['ex','Расходы'],['in','Доходы']].map(q=>`<button data-stt="${q[0]}" class="${st.tab==q[0]?'on':''}">${q[1]}</button>`).join('')}</div>`}
+  <div class="stt">${[['ov','Обзор'],['ex','Расходы'],['in','Доходы'],['bal','Остатки']].map(q=>`<button data-stt="${q[0]}" class="${st.tab==q[0]?'on':''}">${q[1]}</button>`).join('')}</div>`}
 function opRows(list){
   const ic={income:'ig',expense:'ir'},tt={toSav:'В сбережения',fromSav:'Из сбережений',adj:'Корректировка',sadj:'Корректировка сбережений'};
   return list.map(x=>{const pl=x.type=='income'||x.type=='fromSav';
@@ -427,6 +448,101 @@ function incSplit(I,ti){
   const inc=sumBy(I,t=>t.cat),C=['var(--c1)','var(--c2)','var(--c3)'];
   return `<div class="b-split">${INC.map((n,i)=>ti>0&&inc[n]>0?`<i style="width:${inc[n]/ti*100}%;background:${C[i]}"></i>`:'').join('')}</div>
   <div class="b-lg">${INC.map((n,i)=>`<div class="b-lr"><span class="b-dot" style="background:${C[i]}"></span><span class="b-ln">${n}</span><b>${p(inc[n])}</b><span class="k b-pc">${ti?((inc[n]||0)/ti*100).toFixed(0):0}%</span></div>`).join('')}</div>`}
+function prevKey(k){let y=+k.slice(0,4),m=+k.slice(5,7)-1;if(m<1){m=12;y--}return y+'-'+String(m).padStart(2,'0')}
+function monthFlow(key){
+  const T=S.tx.filter(t=>t.date.startsWith(key)),sm=ty=>T.filter(t=>t.type==ty).reduce((s,t)=>s+t.amount,0);
+  const inc=sm('income'),exp=sm('expense'),ts=sm('toSav'),fs=sm('fromSav'),saldo=inc-exp,net=ts-fs;
+  return{key,inc,exp,ts,fs,saldo,net,acct:saldo-net,has:T.some(t=>t.type=='income'||t.type=='expense'||t.type=='toSav'||t.type=='fromSav')}}
+function leftComment(r){
+  if(r.saldo>=0){
+    if(r.net>0)return 'Переведено в сбережения '+p(r.net)+(r.saldo>0?' ('+Math.round(Math.min(r.net,r.saldo)/r.saldo*100)+'% остатка). ':'. ')+(r.acct>0.004?'На счёте осталось '+p(r.acct)+'.':r.acct<-0.004?'Со счёта ушло ещё '+p(-r.acct)+' сверх остатка.':'Весь остаток переведён в сбережения.');
+    if(r.net<0)return 'Из сбережений взято '+p(-r.net)+', на счёте осталось '+p(r.acct)+'.';
+    return 'Остаток целиком остался на счёте.'}
+  return 'Расходы превысили доходы на '+p(-r.saldo)+'. '+(r.net<0?'Покрыто из сбережений: '+p(-r.net)+'.':r.net>0?'Одновременно переведено в сбережения '+p(r.net)+', счёт уменьшился на '+p(-r.acct)+'.':'Дефицит покрыт за счёт остатка на счёте.')}
+function leftoverCard(m){
+  const pk=prevKey(m),r=monthFlow(pk);if(!r.has)return '';
+  const toS=r.saldo>0?Math.max(0,Math.min(r.net,r.saldo)):0,share=r.saldo>0?toS/r.saldo*100:0;
+  return `<div class="c"><div class="hd"><h2>Остаток за ${MN[+pk.slice(5,7)-1]}</h2><b class="${r.saldo<0?'rd':'gr'}" style="font-size:20px">${r.saldo>=0?'+':'−'}${p(Math.abs(r.saldo))}</b></div>
+  ${r.saldo>0?`<div class="b-split"><i style="width:${share}%;background:var(--c1)"></i><i style="width:${100-share}%;background:var(--c2)"></i></div><div class="b-lg"><div class="b-lr"><span class="b-dot" style="background:var(--c1)"></span><span class="b-ln">Переведено в сбережения</span><b>${p(toS)}</b></div><div class="b-lr"><span class="b-dot" style="background:var(--c2)"></span><span class="b-ln">Осталось на счёте</span><b>${p(r.saldo-toS)}</b></div></div>`:''}
+  <div class="k">${leftComment(r).replace(/р\.\./g,'р.')}</div></div>`}
+function nbars(vals,labels){
+  const mx=Math.max(...vals.map(Math.abs),1);
+  return `<div class="nb">${vals.map((v,i)=>`<div class="nbc" data-v="${labels[i]}: ${v<0?'−':v>0?'+':''}${p(Math.abs(v))}">${v>0?`<div class="up" style="height:${v/mx*48}%"></div>`:''}${v<0?`<div class="dn" style="height:${-v/mx*48}%"></div>`:''}</div>`).join('')}</div><div class="tl">${labels.map(l=>`<span>${l[0]}</span>`).join('')}</div>`}
+function carry(key){
+  let O=0,P=0;
+  const spend=a=>{const t=Math.min(Math.max(O,0),a);O-=t;let r=a-t;if(r>0){const q=Math.min(P,r);P-=q;r-=q;if(r>0)O-=r}};
+  for(const t of sorted()){
+    if(t.date>=key+'-01')break;
+    if(t.type=='income')O+=t.amount;
+    else if(t.type=='expense'||t.type=='toSav')spend(t.amount);
+    else if(t.type=='fromSav')P+=t.amount;
+    else if(t.type=='adj'){if(t.amount>=0)O+=t.amount;else spend(-t.amount)}}
+  return{own:Math.max(0,O),sav:P}}
+function niceScale(max){
+  if(!(max>0))return{max:1,step:.25};
+  const rough=max/4,pw=Math.pow(10,Math.floor(Math.log10(rough))),fr=rough/pw,step=(fr<=1?1:fr<=2?2:fr<=2.5?2.5:fr<=5?5:10)*pw;
+  return{max:Math.ceil(max/step-1e-9)*step,step}}
+function balChart(rows,lab){
+  const W=360,H=210,pl=44,pr=8,pt=26,pb=22,n=12,pw=W-pl-pr,cw=pw/n,bw=cw*.56;
+  const tot=rows.map(r=>r.fut?0:r.L+r.sv),sc=niceScale(Math.max(...tot,0)),Y=v=>pt+(H-pt-pb)*(1-v/sc.max),X=i=>pl+cw*i+cw/2;
+  const nt=Math.round(sc.max/sc.step),fmtT=v=>(Math.round(v*100)/100).toLocaleString('ru-RU');
+  let g='',bars='',hit='';
+  for(let k=0;k<=nt;k++){const v=k*sc.step,y=Y(v);g+=`<line x1="${pl}" y1="${y.toFixed(1)}" x2="${W-pr}" y2="${y.toFixed(1)}" stroke="var(--line)" stroke-width="1"/><text x="${pl-5}" y="${(y+3).toFixed(1)}" text-anchor="end" font-size="9" fill="var(--mu)">${fmtT(v)}</text>`}
+  const pts=[];
+  rows.forEach((r,i)=>{
+    const x=X(i);
+    g+=`<text x="${x.toFixed(1)}" y="${H-7}" text-anchor="middle" font-size="9" fill="var(--mu)">${lab[i][0]}</text>`;
+    if(r.fut)return;
+    const t=r.L+r.sv;
+    if(r.L>0)bars+=`<rect x="${(x-bw/2).toFixed(1)}" y="${Y(r.L).toFixed(1)}" width="${bw.toFixed(1)}" height="${(Y(0)-Y(r.L)).toFixed(1)}" rx="3" fill="var(--c1)"/>`;
+    if(r.sv>0)bars+=`<rect x="${(x-bw/2).toFixed(1)}" y="${Y(t).toFixed(1)}" width="${bw.toFixed(1)}" height="${(Y(r.L)-Y(t)).toFixed(1)}" rx="3" fill="var(--rd)"/>`;
+    pts.push([x,Y(t)]);
+    const ln=2+(r.sv>0?1:0)+(r.L>0?1:0),hg=8+ln*13,w=136,bx=Math.min(Math.max(x-w/2,2),W-w-2),by=Math.max(2,Y(t)-hg-8);
+    let tx=`<text x="${(bx+9).toFixed(1)}" y="${(by+15).toFixed(1)}" font-size="9.5" font-weight="700" fill="var(--onac)">${MN[i]}</text>`,yy=28;
+    tx+=`<text x="${(bx+9).toFixed(1)}" y="${(by+yy).toFixed(1)}" font-size="10" fill="var(--onac)">Свои деньги: ${f(r.L)}</text>`;yy+=13;
+    if(r.sv>0){tx+=`<text x="${(bx+9).toFixed(1)}" y="${(by+yy).toFixed(1)}" font-size="10" fill="var(--onac)">Из сбережений: ${f(r.sv)}</text>`;yy+=13}
+    hit+=`<g class="pt"><rect x="${(x-cw/2).toFixed(1)}" y="0" width="${cw.toFixed(1)}" height="${H}" fill="transparent"/><g class="sh"><circle cx="${x.toFixed(1)}" cy="${Y(t).toFixed(1)}" r="5" fill="var(--tx)" stroke="var(--card)" stroke-width="2"/><rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${w}" height="${(yy-13+9).toFixed(1)-by*0}" rx="9" fill="var(--c1)"/>${tx}</g></g>`});
+  let line='',dots='';
+  if(pts.length>1)line=`<path d="${smooth(pts)}" fill="none" stroke="var(--tx)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>`;
+  dots=pts.map(p0=>`<circle cx="${p0[0].toFixed(1)}" cy="${p0[1].toFixed(1)}" r="3.2" fill="var(--card)" stroke="var(--tx)" stroke-width="1.8"/>`).join('');
+  return `<svg class="lc" viewBox="0 0 ${W} ${H}" width="100%" style="display:block">${g}${bars}${line}${dots}${hit}</svg>`}
+function niceStep(mx){const c=[50,100,200,250,500,1000,2000,2500,5000,10000,20000,50000];for(const s of c){if(mx/s<=4)return s}return 100000}
+function balChart(rows,lab){
+  const W=360,H=200,pl=42,pr=8,pt=40,pb=24,n=12,pw=W-pl-pr,ph=H-pt-pb,tot=rows.map(r=>r.L+r.P),mx=Math.max(...tot,1),step=niceStep(mx),ymax=Math.max(step,Math.ceil(mx/step)*step);
+  const X=i=>pl+(i+.5)*pw/n,Y=v=>pt+ph*(1-v/ymax),bw=pw/n*.56,ax=v=>v>=1000?(v/1000).toLocaleString('ru-RU',{maximumFractionDigits:1})+'к':String(v);
+  let g='';for(let t=0;t<=Math.round(ymax/step);t++){const v=t*step,y=Y(v);g+=`<line x1="${pl}" y1="${y.toFixed(1)}" x2="${W-pr}" y2="${y.toFixed(1)}" stroke="var(--line)"/><text x="${pl-6}" y="${(y+3).toFixed(1)}" text-anchor="end" font-size="9" fill="var(--mu)">${ax(v)}</text>`}
+  let bars='',hov='';const pts=[];
+  rows.forEach((r,i)=>{
+    if(r.fut)return;
+    const x=X(i),top=Y(r.L+r.P);pts.push([x,top]);
+    if(r.L>0)bars+=`<rect x="${(x-bw/2).toFixed(1)}" y="${Y(r.L).toFixed(1)}" width="${bw.toFixed(1)}" height="${(Y(0)-Y(r.L)).toFixed(1)}" rx="3" fill="var(--ac)"/>`;
+    if(r.P>0)bars+=`<rect x="${(x-bw/2).toFixed(1)}" y="${Y(r.L+r.P).toFixed(1)}" width="${bw.toFixed(1)}" height="${(Y(r.L)-Y(r.L+r.P)).toFixed(1)}" rx="3" fill="var(--rd)"/>`;
+    const lines=[lab[i],'Остаток: '+f(r.L)].concat(r.P>0?['Из сбережений: '+f(r.P)]:[]),w=Math.max(...lines.map(t=>t.length))*5.6+18,h=lines.length*14+8,by=Math.max(2,top-h-8),bx=Math.min(Math.max(x-w/2,0),W-w);
+    hov+=`<g class="bhv"><rect x="${(x-pw/n/2).toFixed(1)}" y="0" width="${(pw/n).toFixed(1)}" height="${H}" fill="transparent"/><g class="bhi"><circle cx="${x.toFixed(1)}" cy="${top.toFixed(1)}" r="4.5" fill="var(--card)" stroke="var(--c2)" stroke-width="2.2"/><rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${w.toFixed(1)}" height="${h}" rx="8" fill="var(--tx)"/>${lines.map((t,j)=>`<text x="${(bx+w/2).toFixed(1)}" y="${(by+14*(j+1)).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="${j==1?700:500}" fill="${j==2?'var(--rd)':'var(--card)'}" fill-opacity="${j==0?.7:1}">${t}</text>`).join('')}</g></g>`});
+  const line=pts.length>1?`<path d="${smooth(pts)}" fill="none" stroke="var(--c2)" stroke-width="2.4" stroke-linecap="round"/>`:'';
+  const dots=pts.map(q=>`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="3" fill="var(--card)" stroke="var(--c2)" stroke-width="2"/>`).join('');
+  const xl=lab.map((l,i)=>`<text x="${X(i).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="9" fill="var(--mu)">${l}</text>`).join('');
+  return `<svg class="bc" viewBox="0 0 ${W} ${H}" width="100%" style="display:block">${g}${bars}${line}${dots}${xl}${hov}</svg>`}
+function statBal(){
+  const Y=st.a.slice(0,4),cur=today.slice(0,7),keys=Array.from({length:12},(_,i)=>Y+'-'+String(i+1).padStart(2,'0')),lab=MN.map(x=>x.slice(0,3));
+  const rows=keys.map(k=>{
+    if(k>cur)return{k,fut:true,L:0,P:0,tag:'',cls:''};
+    const c=carry(k),L=c.own<.005?0:c.own,P=c.sav<.005?0:c.sav,ts=S.tx.filter(t=>t.type=='toSav'&&t.date.startsWith(k)).reduce((s,t)=>s+t.amount,0);
+    let tag,cls='';
+    if(L==0)tag=P>0?'Остались деньги из сбережений':'Нет остатка';
+    else if(ts>=L-.005){tag='Переведён в сбережения';cls='gr'}
+    else if(ts>.005)tag='Частично в сбережения ('+p(ts)+'), остальное на счёте';
+    else tag='Остался на счёте';
+    if(L==0&&P>0)cls='rd';
+    return{k,fut:false,L,P,tag,cls}});
+  const done=rows.filter(r=>!r.fut),pos=done.filter(r=>r.L>0),avg=pos.length?pos.reduce((s,r)=>s+r.L,0)/pos.length:0,mxr=done.reduce((b,r)=>r.L>(b?b.L:0)?r:b,null);
+  const curRow=rows.find(r=>r.k==cur);
+  return `<div class="sq"><div class="c"><div class="k">Остаток на 1 число · ${MN[+cur.slice(5,7)-1]}</div><div><div class="v">${curRow?p(curRow.L):'—'}</div>${curRow&&curRow.P>0?`<div class="rd sqs">+ ${p(curRow.P)} из сбережений</div>`:''}</div></div>
+  <div class="c"><div class="k">Средний остаток · ${Y}</div><div><div class="v">${p(avg)}</div><div class="k sqs">${mxr&&mxr.L>0?'максимум '+p(mxr.L)+' · '+MN[+mxr.k.slice(5,7)-1]:'остатков не было'}</div></div></div></div>
+  <div class="c"><h2>Остатки по месяцам · ${Y}</h2><div class="k" style="margin-bottom:6px">Деньги на счёте Приор 1-го числа месяца. Линия соединяет итоговые значения месяцев.</div>${balChart(rows,lab)}
+  <div class="lg" style="margin-top:6px"><span><i style="background:var(--ac)"></i>Свои деньги</span><span><i style="background:var(--rd)"></i>Деньги из сбережений</span><span><i style="background:var(--c2)"></i>Линия итога</span></div></div>
+  <div class="c"><h2>Куда уходит остаток</h2><table class="bt4"><tr><th>Месяц</th><th class="n">Остаток</th><th>Куда</th></tr>${done.map(r=>`<tr><td>${lab[+r.k.slice(5,7)-1]}</td><td class="n">${r.L==0&&r.P>0?`<span class="rd">${f(r.P)}</span>`:f(r.L)+(r.P>0?`<div class="rd">+${f(r.P)}</div>`:'')}</td><td class="wrap ${r.cls}">${r.tag}</td></tr>`).join('')||'<tr><td class="k" colspan=3>Нет данных</td></tr>'}</table>
+  <div class="k" style="margin-top:8px">Остаток: деньги, оставшиеся на счёте 1-го числа (BYN). Красным показаны деньги, снятые из сбережений и не потраченные. Куда: перевёл ли за месяц в сбережения не меньше этого остатка.</div></div>`}
 function statOv(A,I,ta,ti){
   const ns=S.tx.filter(t=>t.date.startsWith(st.a)&&(t.type=='toSav'||t.type=='fromSav')).reduce((s,t)=>s+(t.type=='toSav'?t.amount:-t.amount),0);
   const ca=sumBy(A,t=>t.cat),top=Object.entries(ca).sort((a,b)=>b[1]-a[1]).slice(0,3),tm=top.length?top[0][1]:1;
@@ -448,6 +564,22 @@ function catList(A,names,ca,ta,mx){
     const open=!!st.cx[n],list=A.filter(t=>t.cat==n).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
     return `<div class="cx" data-cxn="${esc(n)}"><div class="cx-h"><span class="cx-n">${esc(n)}</span><span class="k">${list.length}</span><span class="cx-a">${p(ca[n])}</span><span class="cx-p">${ta?((ca[n]||0)/ta*100).toFixed(1):'0.0'}%</span><span class="cx-ar">${open?'▲':'▼'}</span></div><div class="bt"><div class="bar" style="width:${(ca[n]||0)/mx*100}%"></div></div></div>`
     +(open?`<div class="cx-l">${list.map(t=>`<div class="cx-r"><span class="k">${t.date.slice(8)}.${t.date.slice(5,7)}</span><span class="cx-c">${esc(t.com||'—')}</span><b>${p(t.amount)}</b></div>`).join('')}</div>`:'')}).join('')}
+function cmpData(){
+  const Y=st.a.slice(0,4),m={};
+  S.tx.filter(t=>t.type=='expense'&&t.date.startsWith(Y)).forEach(t=>{const i=+t.date.slice(5,7)-1;(m[t.cat]=m[t.cat]||Array(12).fill(0))[i]+=t.amount});
+  const tot=a=>a.reduce((s,x)=>s+x,0),names=Object.keys(m).sort((a,b)=>tot(m[b])-tot(m[a]));
+  const sel=(Array.isArray(st.cmp)?st.cmp.filter(n=>m[n]):names.slice(0,3)).slice(0,6);
+  return{Y,m,names,sel}}
+function catByMonth(){
+  const {Y,m,names,sel}=cmpData(),col=['var(--d1)','var(--d2)','var(--d3)','var(--d4)','var(--d5)','var(--d6)'];
+  if(!names.length)return `<div class="c"><h2>Категории по месяцам · ${Y}</h2><div class="k">Нет расходов за этот год</div></div>`;
+  const short=n=>n.replace(/\p{Extended_Pictographic}\uFE0F?/gu,'').trim()||n;
+  const chips=names.slice(0,18).map(n=>{const k=sel.indexOf(n);return `<button class="chip ${k>=0?'on':''}" data-cmp="${esc(n)}">${k>=0?`<i class="cd" style="background:${col[k]}"></i>`:''}${esc(n)}</button>`}).join('');
+  const chart=sel.length?lineChart(sel.map((n,i)=>({name:short(n),color:col[i],vals:m[n]})),MN.map(x=>x.slice(0,3)),v=>f(v)):'<div class="k">Выберите категории для сравнения</div>';
+  const rows=names.slice(0,15).map(n=>{const mx=Math.max(...m[n],1);return `<div class="hm"><span class="hn">${esc(n)}</span>${m[n].map((v,i)=>`<i style="background:${v>0?'var(--ac)':'var(--track)'};opacity:${v>0?(.15+.85*v/mx).toFixed(2):.5}" data-v="${MN[i].slice(0,3)}: ${p(v)}"></i>`).join('')}</div>`}).join('');
+  return `<div class="c"><h2>Категории по месяцам · ${Y}</h2><div class="k" style="margin-bottom:8px">Нажмите на категории, чтобы сравнить их на графике (до 6)</div><div class="chips">${chips}</div><div style="margin-top:8px">${chart}</div>
+  <div class="k" style="margin:12px 0 4px">Тепловая карта: чем темнее клетка, тем больше трат категории в этом месяце (внутри своей строки)</div>
+  <div class="hm hh"><span class="hn"></span>${MN.map(x=>`<i>${x[0]}</i>`).join('')}</div>${rows}</div>`}
 function statEx(A,ta){
   const ca=sumBy(A,t=>t.cat),names=Object.keys(ca).sort((x,y)=>(ca[y]||0)-(ca[x]||0)),mx=Math.max(...names.map(n=>ca[n]||0),1);
   const must=A.filter(t=>t.kind=='m').reduce((s,t)=>s+t.amount,0);
@@ -461,6 +593,7 @@ function statEx(A,ta){
   return `<div class="c"><div class="k">Расходы за период</div><div class="v">${r(ta)}</div></div>
   <div class="c"><h2>Структура расходов</h2>${catDonut(A)}</div>
   <div class="c"><h2>По категориям</h2>${catList(A,names,ca,ta,mx)}</div>
+  ${catByMonth()}
   <div class="c"><h2>Обязательные и необязательные</h2><div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">${ta>0?donut([{v:must,col:'var(--c1)'},{v:ta-must,col:'var(--c2)'}],(must/ta*100).toFixed(0)+'%','обязательные'):''}<div style="flex:1;min-width:200px">${ta>0?legendRows([{n:'Обязательные · '+p(must),v:must,col:'var(--c1)'},{n:'Необязательные · '+p(ta-must),v:ta-must,col:'var(--c2)'}],ta):'<div class="k">Нет расходов за период</div>'}</div></div></div>
   ${tr}
   <div class="c"><h2>По дням недели</h2>${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map((d,i)=>`<div style="display:flex;gap:8px;align-items:center;padding:3px 0"><span style="width:24px">${d}</span><div class="bt" style="flex:1"><div class="bar" style="width:${wd[i]/wm*100}%"></div></div><span class="k" style="width:90px;text-align:right">${p(wd[i])}</span></div>`).join('')}</div>
@@ -473,7 +606,7 @@ function statIn(I,ti){
 function stat(){
   if(!st.tab)st.tab='ov';iy=st.a.slice(0,4);
   const A=S.tx.filter(t=>t.type=='expense'&&t.date.startsWith(st.a)),I=S.tx.filter(t=>t.type=='income'&&t.date.startsWith(st.a)),ta=sumA(A),ti=sumA(I);
-  return periodHdr()+(st.tab=='ex'?statEx(A,ta):st.tab=='in'?statIn(I,ti):statOv(A,I,ta,ti))}
+  return periodHdr()+(st.tab=='ex'?statEx(A,ta):st.tab=='in'?statIn(I,ti):st.tab=='bal'?statBal():statOv(A,I,ta,ti))}
 
 function catOrder(){
   const cnt={};S.tx.forEach(t=>{if(t.type=='expense')cnt[t.cat]=(cnt[t.cat]||0)+1});
@@ -490,8 +623,8 @@ function cats(){
   <p class="k">Удаление категории не стирает внесённые траты.</p></div>
   <div class="c"><h2>Резервная копия</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button data-act="exp">Показать данные (JSON)</button> <button data-act="imp">Загрузить из JSON</button></div><textarea id="js" style="width:100%;height:90px;margin-top:8px;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px"></textarea></div>`;
 }
-document.addEventListener('click',e=>{const ct=e.target.closest&&e.target.closest('.pt,.tr>div');
-  document.querySelectorAll('.pt.act,.tr>div.act').forEach(x=>{if(x!==ct)x.classList.remove('act')});if(ct)ct.classList.toggle('act')});
+document.addEventListener('click',e=>{const ct=e.target.closest&&e.target.closest('.pt,.tr>div,.hm i,.nbc,.bhv');
+  document.querySelectorAll('.pt.act,.tr>div.act,.hm i.act,.nbc.act,.bhv.act').forEach(x=>{if(x!==ct)x.classList.remove('act')});if(ct)ct.classList.toggle('act')});
 document.addEventListener('click',e=>{
   const cv=e.target.closest('[data-sv]');if(cv&&!e.target.closest('button')){svc=svc==cv.dataset.sv?null:cv.dataset.sv;render();return}
   const cxe=e.target.closest('[data-cxn]');if(cxe){st.cx=st.cx||{};const k=cxe.dataset.cxn;st.cx[k]=!st.cx[k];render();return}
@@ -506,6 +639,7 @@ document.addEventListener('click',e=>{
   else if(d.stt){st.tab=d.stt}
   else if(d.act=='cpush'){S.ts=Date.now();try{localStorage.setItem('fin1',JSON.stringify(S))}catch(e){}cache={};push()}
   else if(d.act=='cpull'){pull(true)}
+  else if(d.cmp){const sel=cmpData().sel,k=sel.indexOf(d.cmp);st.cmp=k>=0?sel.filter(n=>n!=d.cmp):[...sel,d.cmp].slice(-6)}
   else if(d.pk){st.pk=!st.pk}
   else if(d.pn){const k=+d.pn;
     if(st.mode=='day'){const dt=new Date(st.a+'T00:00:00');dt.setDate(dt.getDate()+k);st.a=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0')}
@@ -595,6 +729,13 @@ function add(){
     t.cur=cu;t.fx=amt;t.amount=b>0?Math.round(b*100)/100:Math.round(amt*r*100)/100;t.rate=+(t.amount/amt).toFixed(4)}}
   const bg=$('#bg');if(bg&&bg.checked)t.big=true;const w=$('#w');if(w)t.who=w.value;const s=$('#s');if(s&&s.value.trim())t.sub=s.value.trim();S.tx.push(t);save();return true;
 }
+function rollover(){
+  const n=ld();if(n==today)return;
+  const oM=today.slice(0,7),oY=today.slice(0,4),nM=n.slice(0,7),nY=n.slice(0,4);today=n;
+  if(nM!=oM){if(om==oM)om=nM;if(hm==oM)hm=nM;if(st.mode=='month'&&st.a==oM)st.a=nM}
+  if(nY!=oY){if(st.mode=='year'&&st.a==oY)st.a=nY;if(iy==oY)iy=nY}
+  render()}
+setInterval(rollover,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)rollover()});
 render();
 if(TG){try{TG.ready();TG.expand()}catch(e){}}
 sy(CS?'☁️':'локально: синхронизация работает только внутри Telegram');
