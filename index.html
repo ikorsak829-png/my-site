@@ -139,8 +139,23 @@ input,select,textarea{font-size:16px}
 .sqt .k{font-size:12px;line-height:1.25}.sqv{font-size:18px;font-weight:700;letter-spacing:-.01em;word-break:break-word}.sqs{font-size:11px}
 .sq{display:grid;grid-template-columns:repeat(2,minmax(0,200px));gap:12px;margin-bottom:12px}
 .sq .c{aspect-ratio:1/1;margin:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px}
-.sq .v{font-size:22px;line-height:1.15}.sqs{font-size:12px;margin-top:4px}
+.sq .v{font-size:20px;line-height:1.15}.sqs{font-size:12px;margin-top:4px}
 .bhv .bhi{opacity:0;pointer-events:none}.bhv:hover .bhi,.bhv.act .bhi{opacity:1}
+.mst{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}.mst .c{margin:0;padding:12px}.mst .v{font-size:19px}
+.pace{position:relative;height:12px;border-radius:8px;background:var(--track);margin:8px 0 0}.pace i{position:absolute;left:0;top:0;bottom:0;border-radius:8px}.pace b{position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:2px;background:var(--tx)}
+.sg{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;margin-top:8px;font-size:14px}
+.sg.l0{background:color-mix(in srgb,var(--rd) 14%,transparent)}.sg.l1{background:var(--soft)}.sg.l2{background:color-mix(in srgb,var(--gr) 14%,transparent)}
+.mstrip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.mstrip .c{margin:0;padding:14px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between}
+.mstrip .v{font-size:20px;line-height:1.15}
+@media(min-width:700px){.mstrip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pbar{position:relative;height:12px;border-radius:8px;background:var(--track);margin-top:4px}
+.pbar i{display:block;height:100%;border-radius:8px}
+.pbar u{position:absolute;top:-5px;bottom:-5px;width:3px;border-radius:2px;background:var(--tx);opacity:.75}
+.mini3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mini3 b{font-size:14px;word-break:break-word}
+.sg{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:var(--soft);margin-bottom:8px}.sg:last-child{margin-bottom:0}
+.sg.w{background:rgba(240,90,80,.13)}.sg.i{background:var(--soft2)}.sg.o{background:rgba(60,180,110,.13)}
+.sgi{font-size:18px;line-height:1.3}.sg b{display:block;font-size:14px}.sg .k{font-size:12px;margin-top:2px}
 </style></head><body><div class="w">
 <h1><span class="logo"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/></svg></span>Korsak Capital <span id="sy" class="k" style="font-size:12px;font-weight:400"></span></h1>
 <nav id="nav"></nav><div id="app"></div>
@@ -297,6 +312,66 @@ function curTiles(c){return `<div class="cg">${['BYN','USD','EUR'].map(k=>`<butt
 function bigNum(n){const s=f(n),i=s.lastIndexOf(',');return i<0?s+' BYN':s.slice(0,i)+'<small>'+s.slice(i)+'</small> BYN'}
 function tip(ti,te,m){if(!ti)return '';const d=(ti-te)/ti*100,nm=MN[+m.slice(5,7)-1];
   return `<div class="tip"><span class="lf">🌿</span><div><b>${d>=0?'Вы в плюсе на '+d.toFixed(0)+'% · '+nm:'Расходы выше доходов на '+Math.abs(d).toFixed(0)+'% · '+nm}</b><div class="k">${d>=0?'Отличная работа: так держать.':'Попробуйте сократить необязательные траты.'}</div></div></div>`}
+function homeDash(m,ti,te,ts,fs,c){
+  const cur=today.slice(0,7),dimOf=k=>new Date(+k.slice(0,4),+k.slice(5,7),0).getDate(),dim=dimOf(m),isCur=m==cur,el=isCur?+today.slice(8):(m<cur?dim:0);
+  const pk=prevKey(m),pv=monthFlow(pk),pr=pv.inc?pv.exp/pv.inc*100:null,net=ts-fs,sr=ti?net/ti*100:null,ratio=ti?te/ti*100:null;
+  const perDay=el>0?te/el:0,pvDay=pv.has?pv.exp/dimOf(pk):null,fc=el>0?te/el*dim:te,left=dim-el,can=left>0?Math.max(0,(ti-te)/left):0;
+  const mt=(lab,val,sub,cls)=>`<div class="c"><div class="k">${lab}</div><div class="v ${cls||''}">${val}</div><div class="k sqs">${sub}</div></div>`;
+  const strip=`<div class="mst">${mt('Подушка',c.avg?c.months.toFixed(1)+' мес.':'—',c.avg?'расходы месяца '+p(c.avg):'нет данных',c.avg&&c.months<3?'or':c.avg?'gr':'')}${mt('Норма сбережений',sr===null?'—':(sr<0?'−':'')+Math.abs(sr).toFixed(1)+'%','в среднем '+saveRate().pct.toFixed(1)+'%',sr!==null&&sr<0?'rd':'')}${mt('Расходы к доходам',ratio===null?'—':ratio.toFixed(0)+'%',pr===null?'нет данных за прошлый месяц':'прошлый месяц '+pr.toFixed(0)+'%',ratio!==null&&ratio>100?'rd':'')}${mt('Расход в день',el>0?p(perDay):'—',pvDay===null?'':'прошлый месяц '+p(pvDay))}</div>`;
+  let pace='';
+  if(el>0){const spent=ti?Math.min(100,te/ti*100):(te>0?100:0),elp=el/dim*100,over=(ti&&te/ti*100>elp+10)||te>ti;
+    pace=`<div class="c"><div class="hd"><h2>Темп месяца</h2><span class="k">${isCur?'день '+el+' из '+dim:'месяц завершён'}</span></div><div class="pace"><i style="width:${spent}%;background:${over?'var(--rd)':'var(--ac)'}"></i><b style="left:${Math.min(elp,99.5)}%"></b></div>
+    <div class="k" style="margin-top:8px">${ti?'Потрачено '+(te/ti*100).toFixed(0)+'% доходов':'Доходов в этом месяце пока нет'}${isCur?', прошло '+elp.toFixed(0)+'% месяца':''}</div>
+    ${isCur?`<div class="b-m3" style="grid-template-columns:repeat(2,1fr)"><div class="b-mt"><div class="k">Прогноз расходов</div><div class="b-mv ${ti&&fc>ti?'rd':''}">${p(fc)}</div></div><div class="b-mt"><div class="k">Можно тратить в день</div><div class="b-mv">${left>0?p(can):'—'}</div></div></div>`:''}</div>`}
+  const sg=[],E=k=>S.tx.filter(t=>t.type=='expense'&&t.date.startsWith(k)),cs=sumBy(E(m),t=>t.cat),emo=/\p{Extended_Pictographic}\uFE0F?/gu;
+  const keys=[pk];keys.push(prevKey(keys[0]));keys.push(prevKey(keys[1]));const hist=keys.filter(k=>E(k).length);
+  if(hist.length){const avg={};hist.forEach(k=>{const h2=sumBy(E(k),t=>t.cat);Object.keys(h2).forEach(n=>avg[n]=(avg[n]||0)+h2[n]/hist.length)});
+    Object.entries(cs).map(([n,v])=>({n,v,a:avg[n]||0})).filter(x=>x.a>0&&x.v>x.a*1.25&&x.v-x.a>=100).sort((x,y)=>(y.v-y.a)-(x.v-x.a)).slice(0,2).forEach(x=>sg.push({lv:0,i:'⚠️',t:esc(x.n)+': на '+Math.round((x.v/x.a-1)*100)+'% выше среднего за '+hist.length+' мес. ('+p(x.v)+' против '+p(x.a)+')'}))}
+  if(ti&&te>ti)sg.push({lv:0,i:'🚨',t:'Расходы месяца уже превысили доходы на '+p(te-ti)});
+  else if(isCur&&el>=5&&ti&&fc>ti)sg.push({lv:0,i:'📈',t:'При текущем темпе расходы месяца составят '+p(fc)+', это больше доходов ('+p(ti)+')'});
+  if(c.avg&&c.months<3)sg.push({lv:0,i:'🛟',t:'Подушка безопасности: '+c.months.toFixed(1)+' мес. Рекомендуется не меньше 3'});
+  const bx=E(m).sort((a,b)=>b.amount-a.amount)[0];
+  if(bx&&bx.amount>=500&&(!ti||bx.amount>=ti*.2))sg.push({lv:1,i:'💸',t:'Крупная трата: '+esc(((bx.cat||'').replace(emo,'')).trim()||'расход')+' '+p(bx.amount)+(bx.com?' ('+esc(bx.com)+')':'')});
+  if(sr!==null&&sr>=20)sg.push({lv:2,i:'✅',t:'Вы отложили '+sr.toFixed(0)+'% дохода, отличный темп'});
+  if(c.avg&&c.months>=6)sg.push({lv:2,i:'✅',t:'Подушка безопасности '+c.months.toFixed(1)+' мес., запас надёжный'});
+  sg.sort((a,b)=>a.lv-b.lv);
+  const sig=`<div class="c"><h2>Сигналы</h2>${sg.length?sg.slice(0,5).map(x=>`<div class="sg l${x.lv}"><span>${x.i}</span><div>${x.t}</div></div>`).join(''):'<div class="k">Замечаний нет: расходы в пределах обычного.</div>'}</div>`;
+  return strip+pace+sig}
+function dash(m,c){
+  const isCur=m==today.slice(0,7),dim=new Date(+m.slice(0,4),+m.slice(5,7),0).getDate(),day=isCur?+today.slice(8):dim,frac=day/dim,left=dim-day+1;
+  const fl=monthFlow(m),te=fl.exp,ti=fl.inc,ts=fl.ts;
+  const k1=prevKey(m),k2=prevKey(k1),k3=prevKey(k2),pf=[k1,k2,k3].map(monthFlow);
+  const incs=pf.map(x=>x.inc).filter(x=>x>0),avgInc=incs.length?incs.reduce((a,b)=>a+b,0)/incs.length:0;
+  const baseInc=isCur?Math.max(ti,avgInc):ti,usedAvg=isCur&&avgInc>ti;
+  const spent=baseInc?te/baseInc*100:0,el=frac*100,proj=isCur&&day>=3?te/frac:te;
+  const allow=isCur&&baseInc>te?(baseInc-te)/left:0;
+  const prevRatio=pf[0].inc?pf[0].exp/pf[0].inc*100:null,ratio=ti?te/ti*100:0;
+  const sr=saveRate();
+  const metrics=`<div class="mstrip">
+  <div class="c"><div class="k">Подушка безопасности</div><div><div class="v ${c.avg&&c.months<3?'or':''}">${c.avg?c.months.toFixed(1)+' мес.':'—'}</div><div class="k sqs">${p(c.avg)} расходов в мес.</div></div></div>
+  <div class="c"><div class="k">Норма сбережений</div><div><div class="v">${sr.pct.toFixed(1).replace('-','−')}%</div><div class="k sqs">≈ ${p(sr.avgNet)} в мес.</div></div></div>
+  <div class="c"><div class="k">Расходы к доходам</div><div><div class="v">${ratio.toFixed(0)}%</div><div class="k sqs">${prevRatio==null?'нет данных за прошлый месяц':(ratio>=prevRatio?'▲ ':'▼ ')+Math.abs(ratio-prevRatio).toFixed(0)+' п.п. к прошлому месяцу'}</div></div></div>
+  <div class="c"><div class="k">${isCur?'Можно тратить в день':'Тратили в день'}</div><div><div class="v">${p(isCur?allow:te/dim)}</div><div class="k sqs">${isCur?'до конца месяца · '+left+' дн.':'в среднем за месяц'}</div></div></div></div>`;
+  const diff=spent-el,verdict=!isCur?'Месяц завершён':diff<=0?'В рамках темпа':diff<=10?'Немного опережаете темп':'Опережаете темп';
+  const vcls=!isCur?'k':diff<=0?'gr':diff<=10?'or':'rd';
+  const pace=baseInc>0?`<div class="c"><div class="hd"><h2>Темп бюджета</h2><span class="k">${isCur?'день '+day+' из '+dim:MN[+m.slice(5,7)-1]}</span></div>
+  <div class="pbar"><i style="width:${Math.min(100,spent)}%;background:${spent>100?'var(--rd)':'var(--ac)'}"></i>${isCur?`<u style="left:${Math.min(100,el)}%"></u>`:''}</div>
+  <div class="k" style="margin:8px 0 10px">Потрачено ${spent.toFixed(0)}% ${usedAvg?'ожидаемого дохода (по среднему '+p(avgInc)+')':'доходов'}${isCur?' · прошло '+el.toFixed(0)+'% месяца':''} · <b class="${vcls}">${verdict}</b></div>
+  <div class="mini3"><div><div class="k">Потрачено</div><b>${p(te)}</b></div><div><div class="k">${isCur?'Прогноз на месяц':'Итого'}</div><b class="${proj>baseInc?'rd':''}">${p(proj)}</b></div><div><div class="k">${isCur?'Останется':'Остаток'}</div><b class="${baseInc-proj<0?'rd':'gr'}">${baseInc-proj<0?'−':''}${p(Math.abs(baseInc-proj))}</b></div></div></div>`:'';
+  // signals
+  const sg=[],E=S.tx.filter(t=>t.type=='expense'&&t.date.startsWith(m));
+  if(ti>0&&te>ti)sg.push(['w','⚠️','Расходы превышают доходы на '+p(te-ti),'Месяц '+MN[+m.slice(5,7)-1]+': доходы '+p(ti)+', расходы '+p(te)]);
+  if(c.avg>0&&c.months<3)sg.push(['w','🛟','Подушка безопасности '+c.months.toFixed(1)+' мес.','Рекомендуется 3–6 месяцев расходов: '+p(3*c.avg)+' и больше']);
+  const cs=sumBy(E,t=>t.cat),ac={},nm=pf.filter(x=>x.exp>0).length;
+  if(nm>=2){pf.forEach((x,i)=>{const kk=[k1,k2,k3][i];S.tx.forEach(t=>{if(t.type=='expense'&&t.date.startsWith(kk))ac[t.cat]=(ac[t.cat]||0)+t.amount})});
+    const over=Object.entries(cs).map(([k,v])=>{const av=(ac[k]||0)/nm,pj=isCur&&day>=5?v/frac:v;return{k,av,pj,ex:pj-av}}).filter(x=>x.av>=100&&x.pj>x.av*1.25&&(!isCur||day>=5)).sort((a,b)=>b.ex-a.ex).slice(0,2);
+    over.forEach(x=>sg.push(['w','📈',x.k+': +'+Math.round((x.pj/x.av-1)*100)+'% к вашему среднему',(isCur?'Прогноз на месяц ':'За месяц ')+p(x.pj)+' при обычных '+p(x.av)]))}
+  const bigT=E.filter(t=>t.amount>=Math.max(400,.2*(baseInc||0))).sort((a,b)=>b.amount-a.amount)[0];
+  if(bigT)sg.push(['i','💸','Крупная трата '+p(bigT.amount),esc(bigT.cat||'')+' · '+bigT.date.slice(8)+'.'+bigT.date.slice(5,7)+(bigT.com?' · '+esc(bigT.com):'')]);
+  if(isCur&&day>=20&&ts==0&&ti>0)sg.push(['i','💡','В этом месяце ещё не было переводов в сбережения','Норма сбережений в среднем '+sr.pct.toFixed(1)+'% дохода']);
+  if(isCur&&baseInc>0&&diff<=0&&te>0&&sg.length<3)sg.push(['o','✅','Вы укладываетесь в темп бюджета','Потрачено '+spent.toFixed(0)+'% при '+el.toFixed(0)+'% прошедшего месяца']);
+  const sgh=`<div class="c"><h2>Сигналы</h2>${(sg.length?sg.slice(0,4):[['o','✅','Тревожных сигналов нет','Все показатели в норме']]).map(s=>`<div class="sg ${s[0]}"><span class="sgi">${s[1]}</span><div><b>${s[2]}</b><div class="k">${s[3]}</div></div></div>`).join('')}</div>`;
+  return metrics+'\n  '+pace+'\n  '+sgh}
 function home(){
   const c=calc(),m=hm,mt=S.tx.filter(t=>t.date.startsWith(m));
   const inc=sumBy(mt.filter(t=>t.type=='income'),t=>t.cat),ex=mt.filter(t=>t.type=='expense'),
@@ -304,6 +379,8 @@ function home(){
   fs=mt.filter(t=>t.type=='fromSav').reduce((a,t)=>a+t.amount,0),ts=mt.filter(t=>t.type=='toSav').reduce((a,t)=>a+t.amount,0);
   return `<div class="gr0"><div class="gt">${greet()}</div><div class="k">Давайте строить ваше финансовое будущее</div></div>
   <div class="bal"><div class="k">Остаток на Приор</div><div class="bvr"><span class="hv">${bigNum(c.prior)}</span><span class="bdg ${ti-te<0?'neg':''}">${ti-te>=0?'▲':'▼'} ${Math.abs(ti?(ti-te)/ti*100:0).toFixed(1)}%</span><span class="k">к доходам месяца</span></div></div>
+  ${homeDash(m,ti,te,ts,fs,c)}
+  ${dash(m,c)}
   <div class="c"><div class="hd"><h2>Бюджет ${m.slice(0,4)}</h2>${mpick('hm',m,1)}</div>
   <div class="k">Доходы месяца</div><div class="b-tot">${r(ti)}</div>
   <div class="b-split">${INC.map((n,i)=>ti>0&&inc[n]>0?`<i style="width:${inc[n]/ti*100}%;background:${['var(--c1)','var(--c2)','var(--c3)'][i]}"></i>`:'').join('')}</div>
@@ -544,16 +621,18 @@ function statBal(){
   <div class="c"><h2>Куда уходит остаток</h2><table class="bt4"><tr><th>Месяц</th><th class="n">Остаток</th><th>Куда</th></tr>${done.map(r=>`<tr><td>${lab[+r.k.slice(5,7)-1]}</td><td class="n">${r.L==0&&r.P>0?`<span class="rd">${f(r.P)}</span>`:f(r.L)+(r.P>0?`<div class="rd">+${f(r.P)}</div>`:'')}</td><td class="wrap ${r.cls}">${r.tag}</td></tr>`).join('')||'<tr><td class="k" colspan=3>Нет данных</td></tr>'}</table>
   <div class="k" style="margin-top:8px">Остаток: деньги, оставшиеся на счёте 1-го числа (BYN). Красным показаны деньги, снятые из сбережений и не потраченные. Куда: перевёл ли за месяц в сбережения не меньше этого остатка.</div></div>`}
 function statOv(A,I,ta,ti){
+  const pr=st.mode=='year'?String(+st.a-1):prevKey(st.a),pI=sumA(S.tx.filter(t=>t.type=='income'&&t.date.startsWith(pr))),pE=sumA(S.tx.filter(t=>t.type=='expense'&&t.date.startsWith(pr)));
+  const dlt=(c,pv,upGood)=>pv>0?`<div class="sqs ${(c>=pv)==upGood?'gr':'rd'}">${c>=pv?'▲':'▼'} ${Math.abs((c-pv)/pv*100).toFixed(0)}% к ${st.mode=='year'?'прошлому году':'прошлому месяцу'}</div>`:'<div class="k sqs">нет данных за прошлый период</div>';
   const ns=S.tx.filter(t=>t.date.startsWith(st.a)&&(t.type=='toSav'||t.type=='fromSav')).reduce((s,t)=>s+(t.type=='toSav'?t.amount:-t.amount),0);
   const ca=sumBy(A,t=>t.cat),top=Object.entries(ca).sort((a,b)=>b[1]-a[1]).slice(0,3),tm=top.length?top[0][1]:1;
   const nd=periodDays();let chart='';
   if(st.mode=='year')chart=ieCard('Доходы и расходы по месяцам',Array.from({length:12},(_,i)=>st.a+'-'+String(i+1).padStart(2,'0')));
   else if(st.mode=='month'){const n=new Date(+st.a.slice(0,4),+st.a.slice(5,7),0).getDate();chart=ieCard('Доходы и расходы по дням',Array.from({length:n},(_,i)=>st.a+'-'+String(i+1).padStart(2,'0')),Array.from({length:n},(_,i)=>String(i+1)))}
   else{const L=S.tx.filter(t=>t.date==st.a);chart=`<div class="c"><h2>Операции дня</h2>${opRows(L)||'<div class="k">В этот день операций нет</div>'}</div>`}
-  return `<div class="g"><div class="c"><div class="k">Доходы</div><div class="v">${r(ti)}</div></div>
-  <div class="c"><div class="k">Расходы</div><div class="v">${r(ta)}</div></div>
-  <div class="c"><div class="k">Сальдо</div><div class="v ${ti-ta<0?'rd':'gr'}">${ti-ta>=0?'+':'−'}${p(Math.abs(ti-ta))}</div><div class="k">${ti?((ti-ta)/ti*100).toFixed(1):'0.0'}% дохода</div></div>
-  <div class="c"><div class="k">Чистые сбережения</div><div class="v ${ns<0?'rd':'gr'}">${ns>=0?'+':'−'}${p(Math.abs(ns))}</div><div class="k">${ti?(ns/ti*100).toFixed(1):'0.0'}% дохода</div></div></div>
+  return `<div class="sq"><div class="c"><div class="k">Доходы</div><div><div class="v">${r(ti)}</div>${dlt(ti,pI,true)}</div></div>
+  <div class="c"><div class="k">Расходы</div><div><div class="v">${r(ta)}</div>${dlt(ta,pE,false)}</div></div>
+  <div class="c"><div class="k">Сальдо</div><div><div class="v ${ti-ta<0?'rd':'gr'}">${ti-ta>=0?'+':'−'}${p(Math.abs(ti-ta))}</div><div class="k sqs">${(ti?((ti-ta)/ti*100).toFixed(1):'0.0').replace('-','−')}% дохода</div></div></div>
+  <div class="c"><div class="k">Чистые сбережения</div><div><div class="v ${ns<0?'rd':'gr'}">${ns>=0?'+':'−'}${p(Math.abs(ns))}</div><div class="k sqs">${(ti?(ns/ti*100).toFixed(1):'0.0').replace('-','−')}% дохода</div></div></div></div>
   <div class="c"><div class="k">Расходы к доходам</div><div class="v">${ti?(ta/ti*100).toFixed(1):'0.0'}%</div><div class="bt" style="margin-top:8px"><div class="bar" style="width:${Math.min(100,ti?ta/ti*100:0)}%"></div></div><div class="k" style="margin-top:6px">В среднем ${p(ta/nd)} в день</div></div>
   ${chart}
   <div class="c"><h2>Главные категории расходов</h2>${top.map(([n,v])=>`<div class="b-lr"><span class="b-ln">${esc(n)}</span><b>${p(v)}</b><span class="k b-pc">${ta?(v/ta*100).toFixed(0):0}%</span></div><div class="bt" style="margin-bottom:6px"><div class="bar" style="width:${v/tm*100}%"></div></div>`).join('')||'<div class="k">Нет расходов за период</div>'}<div class="k" style="margin-top:6px">Подробнее: вкладка «Расходы»</div></div>`}
