@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8">
+<html lang="ru"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Korsak Capital</title>
+<meta name="claude:search" content="Приложение для учёта семейных финансов: доходы, расходы, сбережения в BYN, USD и EUR, категории, цели и статистика с графиками. Несколько цветовых тем. Версия для Telegram Mini App, в браузере хранит данные локально.">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);color-scheme:light;--pagebg:radial-gradient(900px 420px at 92% -10%,rgba(60,130,95,.12),transparent 60%),#f3f2ea;--bg:#f3f2ea;--card:#fff;--tx:#13231b;--mu:#6e7a73;--bd:#e8e7de;--ac:#1c4a38;--onac:#fff;--lime:#5f9e6e;--gr:#2a8556;--rd:#cf5043;--or:#c4802a;--inp:#f4f3eb;--inpb:#e3e2d8;--btn:#ecebe2;--soft:#e8f0e4;--soft2:#e1ebdc;--line:#eeede4;--track:#e5e8de;--barc:#b7cdb3;--navbg:#fff;--sh:0 1px 2px rgba(20,40,30,.06),0 10px 26px rgba(20,40,30,.05);--balbg:linear-gradient(135deg,#1c4a38,#2f6f54);--c1:#1c4a38;--c2:#8fbf95;--c3:#a9c8a0;--d1:#1c4a38;--d2:#5f9e6e;--d3:#a9c8a0;--d4:#b6c0b3;--d5:#7fae86;--d6:#d9e0d6}
@@ -156,6 +157,43 @@ input,select,textarea{font-size:16px}
 .sg{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:var(--soft);margin-bottom:8px}.sg:last-child{margin-bottom:0}
 .sg.w{background:rgba(240,90,80,.13)}.sg.i{background:var(--soft2)}.sg.o{background:rgba(60,180,110,.13)}
 .sgi{font-size:18px;line-height:1.3}.sg b{display:block;font-size:14px}.sg .k{font-size:12px;margin-top:2px}
+.bc:hover .mxp,.bc:has(.bhv.act) .mxp{opacity:0}
+.bc text{font-family:inherit}
+.kg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+@media(min-width:700px){.kg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kt{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:14px;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1/1;min-width:0;overflow:hidden}
+.kt .l{color:var(--mu);font-size:12.5px;line-height:1.25}
+.kt .vv{font-size:20px;font-weight:700;line-height:1.15;letter-spacing:-.01em;word-break:break-word}
+.kt .ss{font-size:11.5px;color:var(--mu);margin-top:3px;line-height:1.25}.kt .sqs{font-size:11.5px;margin-top:3px}
+.kt svg.sp,.kt .sp0{width:100%;height:32px;display:block;margin-top:8px}
+.per{flex-wrap:nowrap}
+.seg.sm button{padding:7px 12px}
+.nv{gap:2px}.pl2{min-width:0;font-size:15px;padding:4px 6px;white-space:nowrap}
+.stt{gap:6px;overflow:visible}.stt button{flex:1 1 0;min-width:0;padding:10px 2px;font-size:13.5px}
+.kt .ss{min-height:2.6em}
+.wk{display:flex;align-items:center;gap:12px}.wk .wt{flex:1;min-width:0}.wk .wv{font-size:24px;font-weight:700;letter-spacing:-.01em}
+.wk .wsp{width:42%;max-width:190px}.wk svg.sp{width:100%;height:46px;display:block}
+.flt{margin-bottom:8px}.flt input{width:100%;margin-bottom:8px}
+.flr{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.flr select{flex:1;min-width:120px}
+.cx-d{display:block;font-size:11px;font-weight:600;margin-top:1px}
+.thg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.th{display:flex;align-items:center;justify-content:center;border:0;border-radius:16px;padding:14px 10px;font-weight:700;font-size:15px;box-shadow:none}
+.th.on{transform:scale(1.03)}
+.chip.on{background:var(--pbtn,var(--ac));color:var(--onpbtn,var(--onac));box-shadow:none}
+.kg.k2{grid-template-columns:repeat(2,minmax(0,200px));justify-content:center}
+.cx-h .k{flex:none;width:28px;text-align:right}.cx-a{min-width:92px;text-align:right}.cx-p{min-width:62px}
+.gc{background:var(--card);border-radius:22px;padding:16px;margin-bottom:12px;box-shadow:var(--sh);border-left:4px solid var(--ac)}
+.gtop{display:flex;align-items:center;gap:14px}.gmain{flex:1;min-width:0}
+.gnm{font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gsm{font-size:13px;color:var(--mu);margin-top:2px}
+.gbar{height:8px;border-radius:6px;background:var(--track);margin-top:12px;overflow:hidden}.gbar i{display:block;height:100%;border-radius:6px;background:var(--pbtn,var(--ac))}
+.gst{font-size:13px;font-weight:600;margin-top:8px}
+.gbd{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--pbtn,var(--ac));color:var(--onpbtn,var(--onac))}
+.gdone{background:var(--balbg);color:#fff;border-left-color:rgba(255,255,255,.55)}.gdone .gsm{color:rgba(255,255,255,.8)}.gdone .gbar{background:rgba(255,255,255,.25)}.gdone .gbar i{background:#fff}.gdone .x{color:#fff;opacity:.85}.gdone .gbd{background:#fff;color:#1c4a38}
+.gfresh{outline:1.5px solid var(--ac);outline-offset:-1px}
+.gglow{animation:gpop 1.5s ease-out}
+@keyframes gpop{0%{transform:scale(.94);opacity:0}40%{transform:scale(1.025);opacity:1;box-shadow:0 0 0 9px color-mix(in srgb,var(--ac) 35%,transparent)}100%{transform:scale(1);box-shadow:0 0 0 0 transparent}}
+.gform{border:1.5px solid var(--ac)}
 </style></head><body><div class="w">
 <h1><span class="logo"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/></svg></span>Korsak Capital <span id="sy" class="k" style="font-size:12px;font-weight:400"></span></h1>
 <nav id="nav"></nav><div id="app"></div>
@@ -174,37 +212,60 @@ const mig=o=>{o.tx.forEach(t=>{if(t.type=='expense'&&t.big===undefined&&(t.com||
 const TG=window.Telegram&&Telegram.WebApp,CS=(TG&&TG.initData&&TG.CloudStorage)||null;
 const sy=t=>{const e=document.getElementById('sy');if(e)e.textContent=t};
 const cs=(m,...a)=>new Promise((res,rej)=>CS[m](...a,(err,v)=>err?rej(err):res(v)));
-let cache={},pushT,lastErr='',lastSync='',busy=false,again=false;
+let cache={},pushT,lastErr='',lastSync='',busy=false,again=false,cloudInfo=null;
 const nowT=()=>new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
 const errT=e=>String(e&&e.message||e||'неизвестная ошибка').slice(0,70);
 const csRetry=async(m,...a)=>{for(let i=0;i<3;i++){try{return await cs(m,...a)}catch(e){if(i==2)throw e;await new Promise(r=>setTimeout(r,400*(i+1)))}}};
-const save=()=>{S.ts=Date.now();try{localStorage.setItem('fin1',JSON.stringify(S))}catch(e){}clearTimeout(pushT);pushT=setTimeout(push,1200)};
+const LS={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}},d(k){try{localStorage.removeItem(k)}catch(e){}}};
+const isDirty=()=>LS.g('fin1dirty')=='1',getBase=()=>+(LS.g('fin1base')||0),setBase=v=>LS.s('fin1base',String(v));
+const VER='14.12.2026';
+function sig(t){return [t.date,t.type,t.amount,t.cat||'',t.com||'',t.cur||'',t.rate||'',t.fx==null?'':t.fx,t.who||'',t.sub||''].join('|')}
+function mergeS(a,b){
+  const o=JSON.parse(JSON.stringify(a)),cnt={},used={};
+  o.tx.forEach(t=>{const k=sig(t);cnt[k]=(cnt[k]||0)+1});
+  let nid=o.tx.reduce((m,t)=>Math.max(m,t.id||0),o.nid||0)+1;
+  (b.tx||[]).forEach(t=>{const k=sig(t);used[k]=(used[k]||0)+1;if(used[k]>(cnt[k]||0)){const n=Object.assign({},t);n.id=nid++;o.tx.push(n)}});
+  o.nid=nid;o.cats=o.cats||[];const cn=new Set(o.cats.map(c=>c.n));(b.cats||[]).forEach(c=>{if(!cn.has(c.n)){o.cats.push(c);cn.add(c.n)}});
+  o.goals=o.goals||[];const gn=new Set(o.goals.map(g=>g.name+'|'+g.cost));(b.goals||[]).forEach(g=>{if(!gn.has(g.name+'|'+g.cost)){o.goals.push(g);gn.add(g.name+'|'+g.cost)}});
+  o.ts=Math.max(a.ts||0,b.ts||0);return o}
+const save=()=>{S.ts=Date.now();LS.s('fin1',JSON.stringify(S));LS.s('fin1dirty','1');clearTimeout(pushT);pushT=setTimeout(()=>push(),1200)};
 function chunks(s,n){n=n||3500;const r=[];let i=0;while(i<s.length){let e=Math.min(i+n,s.length);if(e<s.length){const c=s.charCodeAt(e-1);if(c>=0xD800&&c<0xDC00)e--}r.push(s.slice(i,e));i=e}return r}
 async function gz(str){if(typeof CompressionStream=='undefined')return null;const c=new CompressionStream('gzip'),w=c.writable.getWriter();w.write(new TextEncoder().encode(str));w.close();const u=new Uint8Array(await new Response(c.readable).arrayBuffer());let b='';for(let i=0;i<u.length;i+=0x8000)b+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(b)}
 async function ungz(b64){if(typeof DecompressionStream=='undefined')throw new Error('это устройство не умеет распаковывать данные, обновите iOS или Telegram');const b=atob(b64),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);const d=new DecompressionStream('gzip'),w=d.writable.getWriter();w.write(u);w.close();return await new Response(d.readable).text()}
-async function push(){
+async function push(force){
   if(!CS)return;if(busy){again=true;return}busy=true;
-  try{sy('☁️ сохранение…');const raw=JSON.stringify(S);let z=0,data=raw;
+  try{
+    if(!force){const m0=await csRetry('getItem','meta');if(m0){const c0=JSON.parse(m0);if(getBase()&&c0.ts!==getBase()){busy=false;await pull();return}}}
+    sy('☁️ сохранение…');const ts0=S.ts||0,raw=JSON.stringify(S);let z=0,data=raw;
     try{const b=await gz(raw);if(b){data=b;z=1}}catch(e){}
     const ch=chunks(data,z?3800:3500),n=ch.length,old=+(cache.n||0);
     for(let i=0;i<n;i++){if(cache['d'+i]!==ch[i]){await csRetry('setItem','d'+i,ch[i]);cache['d'+i]=ch[i]}}
-    await csRetry('setItem','meta',JSON.stringify({n,ts:S.ts||0,z}));
+    await csRetry('setItem','meta',JSON.stringify({n,ts:ts0,z}));
     if(old>n){const ks=[];for(let i=n;i<old;i++){ks.push('d'+i);delete cache['d'+i]}await csRetry('removeItems',ks)}
-    cache.n=n;lastErr='';lastSync=nowT();sy('☁️ синхронизировано '+lastSync)}
+    cache.n=n;setBase(ts0);if((S.ts||0)===ts0)LS.d('fin1dirty');cloudInfo={tx:S.tx.length,ts:ts0};
+    lastErr='';lastSync=nowT();sy('☁️ синхронизировано '+lastSync)}
   catch(e){lastErr=errT(e);sy('⚠️ '+lastErr)}
   busy=false;if(again){again=false;push()}
 }
 async function pull(force){
   if(!CS)return;
-  try{sy('☁️ загрузка…');const m=await csRetry('getItem','meta');
-    if(!m){if(S.tx.length)await push();else sy('☁️ в облаке пока пусто');return}
-    const mt=JSON.parse(m);
-    if(force||mt.ts>(S.ts||0)){const ks=[];for(let i=0;i<mt.n;i++)ks.push('d'+i);const v=await csRetry('getItems',ks),parts=ks.map(k=>v[k]||'');
-      let str=parts.join('');if(mt.z)str=await ungz(str);
-      const o=mig(JSON.parse(str));ks.forEach((k,i)=>cache[k]=parts[i]);cache.n=mt.n;S=o;
-      try{localStorage.setItem('fin1',JSON.stringify(S))}catch(e){}render();lastErr='';lastSync=nowT();sy('☁️ синхронизировано '+lastSync)}
-    else if(mt.ts<(S.ts||0)){cache.n=mt.n;await push()}
-    else{lastErr='';lastSync=nowT();sy('☁️ синхронизировано '+lastSync)}
+  try{
+    const m=await csRetry('getItem','meta');
+    if(!m){if(S.tx.length)await push(true);else sy('☁️ в облаке пока пусто');return}
+    const mt=JSON.parse(m),base=getBase(),dirty=isDirty(),ok=()=>{lastErr='';lastSync=nowT();sy('☁️ синхронизировано '+lastSync)};
+    if(!force&&base&&mt.ts===base){if(dirty){await push()}else{cloudInfo={tx:S.tx.length,ts:mt.ts};ok()}return}
+    sy('☁️ загрузка…');
+    const ks=[];for(let i=0;i<mt.n;i++)ks.push('d'+i);
+    const v=await csRetry('getItems',ks),parts=ks.map(k=>v[k]||'');
+    if(parts.some(x=>!x))throw new Error('облако обновляется, попробуйте ещё раз');
+    let str=parts.join('');if(mt.z)str=await ungz(str);
+    const o=mig(JSON.parse(str)),keep=()=>{ks.forEach((k,i)=>cache[k]=parts[i]);cache.n=mt.n;setBase(mt.ts)};
+    if(force||(base&&!dirty)||(!base&&mt.ts>(S.ts||0))){
+      keep();S=o;LS.s('fin1',JSON.stringify(S));LS.d('fin1dirty');cloudInfo={tx:o.tx.length,ts:mt.ts};render();ok()}
+    else if(base&&dirty){
+      keep();S=mergeS(o,S);cloudInfo={tx:o.tx.length,ts:mt.ts};save();render();sy('☁️ данные с двух устройств объединены, отправка…')}
+    else if(!base&&mt.ts<(S.ts||0)){cache.n=mt.n;setBase(mt.ts);S.ts=S.ts||Date.now();LS.s('fin1dirty','1');await push()}
+    else{keep();cloudInfo={tx:o.tx.length,ts:mt.ts};ok()}
   }catch(e){lastErr=errT(e);sy('⚠️ '+lastErr)}
 }
 const $=s=>document.querySelector(s);
@@ -251,43 +312,64 @@ const PAL=['#7b6cff','#4a8bff','#b79bff','#4cd48a','#f0b36a','#ff7a90','#6f6c85'
 function smooth(pts){
   if(pts.length<2)return '';let d='M'+pts[0][0].toFixed(1)+','+pts[0][1].toFixed(1);
   for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
-    const a=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],b=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];
+    const lo=Math.min(p1[1],p2[1]),hi=Math.max(p1[1],p2[1]),cl=y=>Math.max(lo,Math.min(hi,y)),a=[p1[0]+(p2[0]-p0[0])/6,cl(p1[1]+(p2[1]-p0[1])/6)],b=[p2[0]-(p3[0]-p1[0])/6,cl(p2[1]-(p3[1]-p1[1])/6)];
     d+=' C'+a[0].toFixed(1)+','+a[1].toFixed(1)+' '+b[0].toFixed(1)+','+b[1].toFixed(1)+' '+p2[0].toFixed(1)+','+p2[1].toFixed(1)}
   return d}
 let gid=0;
-function lineChart(series,labels,fmt){
-  const W=360,H=170,pl=10,pr=10,pt=36,pb=24,n=labels.length,mx=Math.max(...series.flatMap(s=>s.vals),1),
-  X=i=>pl+(n>1?i*(W-pl-pr)/(n-1):(W-pl-pr)/2),Y=v=>pt+(H-pt-pb)*(1-v/mx),id='g'+(++gid);
-  let defs='',body='';
+const FMTK=v=>v>=1000?(v/1000).toLocaleString('ru-RU',{maximumFractionDigits:1})+'к':String(Math.round(v));
+function niceStep(mx){const c=[10,20,50,100,200,250,500,1000,2000,2500,5000,10000,20000,50000,100000];for(const s of c){if(mx/s<=4)return s}return 200000}
+function axisScale(mx){const step=niceStep(mx),top=Math.max(step,Math.ceil(mx/step)*step);return{step,top,n:Math.round(top/step)}}
+function gridSvg(W,pl,pr,Y,sc){let g='';for(let t=0;t<=sc.n;t++){const v=t*sc.step,y=Y(v);g+=`<line x1="${pl}" y1="${y.toFixed(1)}" x2="${W-pr}" y2="${y.toFixed(1)}" stroke="var(--line)" ${t?'stroke-dasharray="2 4"':''}/><text x="${pl-6}" y="${(y+3).toFixed(1)}" text-anchor="end" font-size="9" fill="var(--mu)">${FMTK(v)}</text>`}return g}
+function ctip(x,top,lines,W,H,hi){const w=Math.max(...lines.map(t=>String(t).length))*5.6+18,h=lines.length*14+8,by=Math.max(2,top-h-8),bx=Math.min(Math.max(x-w/2,0),W-w);
+  return `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${w.toFixed(1)}" height="${h}" rx="9" fill="var(--tx)"/>${lines.map((t,j)=>`<text x="${(bx+w/2).toFixed(1)}" y="${(by+14*(j+1)).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="${j==(hi==null?1:hi)?700:500}" fill="var(--card)" fill-opacity="${j==0?.7:1}">${t}</text>`).join('')}`}
+function lineChart(series,labels,fmt,o){
+  const W=360,H=196,pl=34,pr=12,pt=22,pb=24,n=labels.length,pw=W-pl-pr,ph=H-pt-pb,mx=Math.max(...series.flatMap(s=>s.vals),1),sc=axisScale(mx),
+  X=i=>pl+(n>1?i*pw/(n-1):pw/2),Y=v=>pt+ph*(1-v/sc.top),id='g'+(++gid);
+  let defs='',body='',dots='';
   series.forEach((s,k)=>{const d=smooth(s.vals.map((v,i)=>[X(i),Y(v)]));
-    defs+=`<linearGradient id="${id}${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.color}" stop-opacity=".38"/><stop offset="1" stop-color="${s.color}" stop-opacity="0"/></linearGradient>`;
-    body+=`<path d="${d} L${X(n-1).toFixed(1)},${H-pb} L${X(0).toFixed(1)},${H-pb} Z" fill="url(#${id}${k})"/><path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.2" stroke-linecap="round"/>`});
-  const s0=series[0],m0=Math.max(...s0.vals),mi=s0.vals.indexOf(m0);
-  if(m0>0){const x=X(mi),y=Y(m0),t=fmt(m0),w=t.length*5.8+16,bx=Math.min(Math.max(x-w/2,0),W-w);
-    body+=`<g class="mxp"><line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${x.toFixed(1)}" y2="${H-pb}" stroke="${s0.color}" stroke-opacity=".55" stroke-dasharray="3 3"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="var(--c1)" stroke="var(--card)" stroke-width="2"/><rect x="${bx.toFixed(1)}" y="${(y-30).toFixed(1)}" width="${w.toFixed(1)}" height="20" rx="8" fill="var(--c1)"/><text x="${(bx+w/2).toFixed(1)}" y="${(y-16.5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--onac)">${t}</text></g>`}
-  const cw=(W-pl-pr)/Math.max(n-1,1);
-  const hit=labels.map((l,i)=>{const x=X(i),ys=series.map(s=>Y(s.vals[i])),w=124,hg=22+series.length*13,bx=Math.min(Math.max(x-w/2,2),W-w-2),by=Math.max(2,Math.min(...ys)-hg-10);
-    return `<g class="pt"><rect x="${(x-cw/2).toFixed(1)}" y="0" width="${cw.toFixed(1)}" height="${H}" fill="transparent"/><g class="sh"><line x1="${x.toFixed(1)}" y1="${(by+hg).toFixed(1)}" x2="${x.toFixed(1)}" y2="${H-pb}" stroke="var(--mu)" stroke-opacity=".6" stroke-dasharray="3 3"/>${series.map((s,k)=>`<circle cx="${x.toFixed(1)}" cy="${ys[k].toFixed(1)}" r="4.5" fill="${s.color}" stroke="var(--card)" stroke-width="2"/>`).join('')}<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${w}" height="${hg}" rx="9" fill="var(--c1)"/><text x="${(bx+10).toFixed(1)}" y="${(by+15).toFixed(1)}" font-size="9.5" font-weight="700" fill="var(--onac)">${l}</text>${series.map((s,k)=>`<text x="${(bx+10).toFixed(1)}" y="${(by+29+k*13).toFixed(1)}" font-size="10" fill="var(--onac)">${s.name?s.name+': ':''}${fmt(s.vals[i])}</text>`).join('')}</g></g>`}).join('');
-  const step=n>20?3:n>8?2:1;
-  const lab=labels.map((l,i)=>i%step?'':`<text x="${X(i).toFixed(1)}" y="${H-6}" text-anchor="middle" font-size="9" fill="var(--mu)">${l}</text>`).join('');
-  return `<svg class="lc" viewBox="0 0 ${W} ${H}" width="100%" style="display:block"><defs>${defs}</defs>${body}${lab}${hit}</svg>`}
+    defs+=`<linearGradient id="${id}${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.color}" stop-opacity=".34"/><stop offset="1" stop-color="${s.color}" stop-opacity="0"/></linearGradient>`;
+    body+=`<path d="${d} L${X(n-1).toFixed(1)},${Y(0).toFixed(1)} L${X(0).toFixed(1)},${Y(0).toFixed(1)} Z" fill="url(#${id}${k})"/><path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+    if(n<=14)dots+=s.vals.map((v,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="2.8" fill="var(--card)" stroke="${s.color}" stroke-width="1.8"/>`).join('')});
+  const s0=series[0],m0=Math.max(...s0.vals),mi=s0.vals.lastIndexOf(m0);
+  const mxl=m0>0?`<text class="mxp" x="${X(mi).toFixed(1)}" y="${(Y(m0)-9).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--tx)">${FMTK(m0)}</text>`:'';
+  const step=n>20?3:n>8?2:1,lab=labels.map((l,i)=>i%step?'':`<text x="${X(i).toFixed(1)}" y="${H-7}" text-anchor="middle" font-size="9" fill="var(--mu)">${l}</text>`).join('');
+  const cw=n>1?pw/(n-1):pw;
+  const hit=labels.map((l,i)=>{const x=X(i),ys=series.map(s=>Y(s.vals[i])),top=Math.min(...ys),lines=[String(l)].concat(series.map(s=>(s.name?s.name+': ':'')+fmt(s.vals[i])));
+    return `<g class="bhv"><rect x="${(x-cw/2).toFixed(1)}" y="0" width="${cw.toFixed(1)}" height="${H}" fill="transparent"/><g class="bhi"><line x1="${x.toFixed(1)}" y1="${top.toFixed(1)}" x2="${x.toFixed(1)}" y2="${Y(0).toFixed(1)}" stroke="var(--mu)" stroke-opacity=".55" stroke-dasharray="3 3"/>${series.map((s,k)=>`<circle cx="${x.toFixed(1)}" cy="${ys[k].toFixed(1)}" r="5" fill="${s.color}" stroke="var(--card)" stroke-width="2.2"/>`).join('')}${ctip(x,top-2,lines,W,H,series.length==1?1:null)}</g></g>`}).join('');
+  return `<svg class="bc" viewBox="0 0 ${W} ${H}" width="100%" style="display:block"><defs>${defs}</defs>${gridSvg(W,pl,pr,Y,sc)}${body}${o&&o.avg?series.map(s=>{const nz=s.vals.filter(v=>v>0);if(!nz.length)return '';const a=nz.reduce((x,y)=>x+y,0)/nz.length,y=Y(a);return `<line x1="${pl}" x2="${W-pr}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${s.color}" stroke-opacity=".65" stroke-dasharray="5 4"/><text x="${W-pr}" y="${(y-3).toFixed(1)}" text-anchor="end" font-size="8.5" font-weight="700" fill="${s.color}">ср. ${FMTK(a)}</text>`}).join(''):''}${dots}${mxl}${lab}${hit}</svg>`}
+function barChart(vals,labels,o){
+  o=o||{};const fmt=o.fmt||(v=>f(v)),col=o.color||'var(--ac)';
+  const W=360,H=186,pl=34,pr=8,pt=24,pb=22,n=vals.length,pw=W-pl-pr,ph=H-pt-pb,mx=Math.max(...vals,1),sc=axisScale(mx),
+  X=i=>pl+(i+.5)*pw/n,Y=v=>pt+ph*(1-v/sc.top),bw=Math.min(24,pw/n*.64),id='b'+(++gid),mi=vals.indexOf(Math.max(...vals));
+  let bars='',hov='';
+  vals.forEach((v,i)=>{const x=X(i),y=Y(v);
+    if(v>0)bars+=`<rect x="${(x-bw/2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(Y(0)-y,2).toFixed(1)}" rx="${Math.min(5,bw/2).toFixed(1)}" fill="url(#${id})" fill-opacity="${i==mi?1:.62}"/>`;
+    hov+=`<g class="bhv"><rect x="${(x-pw/n/2).toFixed(1)}" y="0" width="${(pw/n).toFixed(1)}" height="${H}" fill="transparent"/><g class="bhi">${ctip(x,v>0?y:Y(0),[String(labels[i]),fmt(v)],W,H)}</g></g>`});
+  const mxl=vals[mi]>0?`<text class="mxp" x="${X(mi).toFixed(1)}" y="${(Y(vals[mi])-6).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--tx)">${FMTK(vals[mi])}</text>`:'';
+  const step=n>20?3:n>12?2:1,lab=labels.map((l,i)=>i%step?'':`<text x="${X(i).toFixed(1)}" y="${H-7}" text-anchor="middle" font-size="9" fill="var(--mu)">${o.short?String(l).slice(0,o.short):l}</text>`).join('');
+  return `<svg class="bc" viewBox="0 0 ${W} ${H}" width="100%" style="display:block"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}"/><stop offset="1" stop-color="${col}" stop-opacity=".55"/></linearGradient></defs>${gridSvg(W,pl,pr,Y,sc)}${bars}${(()=>{const nz=vals.filter(v=>v>0);if(nz.length<3||o.avg===false)return '';const a=nz.reduce((x,y)=>x+y,0)/nz.length,y=Y(a);return `<line x1="${pl}" x2="${W-pr}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--tx)" stroke-opacity=".45" stroke-dasharray="5 4"/><text x="${W-pr}" y="${(y-3).toFixed(1)}" text-anchor="end" font-size="8.5" font-weight="700" fill="var(--tx)" fill-opacity=".7">ср. ${FMTK(a)}</text>`})()}${mxl}${lab}${hov}</svg>`}
 function monthKeys(n,end){const o=[];let y=+end.slice(0,4),m=+end.slice(5,7);for(let i=0;i<n;i++){o.unshift(y+'-'+String(m).padStart(2,'0'));m--;if(m==0){m=12;y--}}return o}
 function incExp(keys){const a=keys.map(k=>S.tx.filter(t=>t.type=='income'&&t.date.startsWith(k)).reduce((s,t)=>s+t.amount,0)),b=keys.map(k=>S.tx.filter(t=>t.type=='expense'&&t.date.startsWith(k)).reduce((s,t)=>s+t.amount,0));return{inc:a,exp:b}}
+function cumCard(mk){
+  const cur=mk==today.slice(0,7),n=cur?+today.slice(8):dimOf(mk),inc=Array(n).fill(0),exp=Array(n).fill(0);
+  S.tx.forEach(t=>{if(t.date.startsWith(mk)){const d=+t.date.slice(8)-1;if(d<n){if(t.type=='income')inc[d]+=t.amount;else if(t.type=='expense')exp[d]+=t.amount}}});
+  for(let i=1;i<n;i++){inc[i]+=inc[i-1];exp[i]+=exp[i-1]}
+  return `<div class="c"><h2>Доходы и расходы нарастающим итогом</h2><div class="lg"><span><i style="background:var(--c1)"></i>${p(inc[n-1]||0)} доходы</span><span><i style="background:var(--c2)"></i>${p(exp[n-1]||0)} расходы</span></div>${lineChart([{name:'Доходы',vals:inc,color:'var(--c1)'},{name:'Расходы',vals:exp,color:'var(--c2)'}],Array.from({length:n},(_,i)=>String(i+1)),v=>f(v))}</div>`}
 function ieCard(title,keys,labels){
   const {inc,exp}=incExp(keys),si=inc.reduce((a,b)=>a+b,0),se=exp.reduce((a,b)=>a+b,0);
-  return `<div class="c"><h2>${title}</h2><div class="lg"><span><i style="background:var(--c1)"></i>${p(si)} доходы</span><span><i style="background:var(--c2)"></i>${p(se)} расходы</span></div>${lineChart([{name:'Доходы',vals:inc,color:'var(--c1)'},{name:'Расходы',vals:exp,color:'var(--c2)'}],(labels||keys.map(MS)),v=>f(v))}</div>`}
+  return `<div class="c"><h2>${title}</h2><div class="lg"><span><i style="background:var(--c1)"></i>${p(si)} доходы</span><span><i style="background:var(--c2)"></i>${p(se)} расходы</span></div>${lineChart([{name:'Доходы',vals:inc,color:'var(--c1)'},{name:'Расходы',vals:exp,color:'var(--c2)'}],(labels||keys.map(MS)),v=>f(v),{avg:true})}</div>`}
 function yearLine(y){return ieCard('Доходы и расходы по месяцам '+y,Array.from({length:12},(_,i)=>y+'-'+String(i+1).padStart(2,'0')))}
 function donut(parts,center,sub){
-  const tot=parts.reduce((s,x)=>s+x.v,0);if(tot<=0)return '';let off=25;
-  const arcs=parts.filter(x=>x.v>0).map(x=>{const pc=x.v/tot*100,s=`<circle cx="21" cy="21" r="15.9155" fill="none" stroke="${x.col}" stroke-width="5.5" stroke-dasharray="${pc} ${100-pc}" stroke-dashoffset="${off}"/>`;off-=pc;return s}).join('');
-  return `<svg viewBox="0 0 42 42" width="150" height="150"><circle cx="21" cy="21" r="15.9155" fill="none" stroke="var(--bd)" stroke-width="5.5"/>${arcs}<text x="21" y="21" text-anchor="middle" font-size="3.4" font-weight="600" fill="var(--tx)">${center}</text><text x="21" y="25" text-anchor="middle" font-size="2.3" fill="var(--mu)">${sub||''}</text></svg>`}
-function legendRows(parts,tot){return parts.map(x=>`<div style="display:flex;align-items:center;gap:8px;padding:5px 0"><span style="width:10px;height:10px;border-radius:50%;background:${x.col};flex:none"></span><span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.n)}</span><b>${(x.v/tot*100).toFixed(1)}%</b></div>`).join('')}
+  const tot=parts.reduce((s,x)=>s+x.v,0);if(tot<=0)return '';let cum=0;const g=parts.filter(x=>x.v>0).length>1?1.1:0;
+  const arcs=parts.filter(x=>x.v>0).map(x=>{const pc=x.v/tot*100,len=Math.max(pc-g,.4),s=`<circle cx="21" cy="21" r="15.9155" fill="none" stroke="${x.col}" stroke-width="6" stroke-dasharray="${len.toFixed(2)} ${(100-len).toFixed(2)}" stroke-dashoffset="${(25-cum-g/2).toFixed(2)}"/>`;cum+=pc;return s}).join('');
+  return `<svg viewBox="0 0 42 42" width="140" height="140" style="flex:none"><circle cx="21" cy="21" r="15.9155" fill="none" stroke="var(--track)" stroke-width="6"/>${arcs}<text x="21" y="21.4" text-anchor="middle" font-size="4" font-weight="700" fill="var(--tx)">${center}</text><text x="21" y="25.6" text-anchor="middle" font-size="2.4" fill="var(--mu)">${sub||''}</text></svg>`}
+function legendRows(parts,tot,amt){return parts.map(x=>`<div style="display:flex;align-items:center;gap:8px;padding:5px 0"><span style="width:10px;height:10px;border-radius:50%;background:${x.col};flex:none"></span><div style="flex:1;min-width:0"><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.n)}</div>${amt?`<div class="k" style="font-size:11px">${p(x.v)}</div>`:''}</div><b>${(x.v/tot*100).toFixed(1)}%</b></div>`).join('')}
 function catDonut(list){
   const ents=Object.entries(sumBy(list,t=>t.cat)).sort((a,b)=>b[1]-a[1]),cols=['var(--d1)','var(--d2)','var(--d3)','var(--d4)','var(--d5)','var(--d6)'];
   const parts=ents.slice(0,5).map((e,i)=>({n:e[0],v:e[1],col:cols[i]})),rest=ents.slice(5).reduce((s,e)=>s+e[1],0);
   if(rest>0)parts.push({n:'Прочее',v:rest,col:cols[5]});
   const tot=parts.reduce((s,x)=>s+x.v,0);if(!tot)return '<div class="k">Нет расходов за период</div>';
-  return `<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">${donut(parts,f(tot),'потрачено')}<div style="flex:1;min-width:200px">${legendRows(parts,tot)}</div></div>`}
+  return `<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">${donut(parts,f(tot),'потрачено')}<div style="flex:1;min-width:150px">${legendRows(parts,tot,true)}</div></div>`}
 function savGrowth(){
   const ks=S.tx.filter(t=>t.type=='toSav'||t.type=='fromSav'||t.type=='sadj').map(t=>t.date.slice(0,7)).sort();if(!ks.length)return '';
   const last=today.slice(0,7);let n=0,y=+ks[0].slice(0,4),m=+ks[0].slice(5,7);while((y+'-'+String(m).padStart(2,'0'))<last&&n<11){m++;if(m>12){m=1;y++}n++}
@@ -312,31 +394,14 @@ function curTiles(c){return `<div class="cg">${['BYN','USD','EUR'].map(k=>`<butt
 function bigNum(n){const s=f(n),i=s.lastIndexOf(',');return i<0?s+' BYN':s.slice(0,i)+'<small>'+s.slice(i)+'</small> BYN'}
 function tip(ti,te,m){if(!ti)return '';const d=(ti-te)/ti*100,nm=MN[+m.slice(5,7)-1];
   return `<div class="tip"><span class="lf">🌿</span><div><b>${d>=0?'Вы в плюсе на '+d.toFixed(0)+'% · '+nm:'Расходы выше доходов на '+Math.abs(d).toFixed(0)+'% · '+nm}</b><div class="k">${d>=0?'Отличная работа: так держать.':'Попробуйте сократить необязательные траты.'}</div></div></div>`}
-function homeDash(m,ti,te,ts,fs,c){
-  const cur=today.slice(0,7),dimOf=k=>new Date(+k.slice(0,4),+k.slice(5,7),0).getDate(),dim=dimOf(m),isCur=m==cur,el=isCur?+today.slice(8):(m<cur?dim:0);
-  const pk=prevKey(m),pv=monthFlow(pk),pr=pv.inc?pv.exp/pv.inc*100:null,net=ts-fs,sr=ti?net/ti*100:null,ratio=ti?te/ti*100:null;
-  const perDay=el>0?te/el:0,pvDay=pv.has?pv.exp/dimOf(pk):null,fc=el>0?te/el*dim:te,left=dim-el,can=left>0?Math.max(0,(ti-te)/left):0;
-  const mt=(lab,val,sub,cls)=>`<div class="c"><div class="k">${lab}</div><div class="v ${cls||''}">${val}</div><div class="k sqs">${sub}</div></div>`;
-  const strip=`<div class="mst">${mt('Подушка',c.avg?c.months.toFixed(1)+' мес.':'—',c.avg?'расходы месяца '+p(c.avg):'нет данных',c.avg&&c.months<3?'or':c.avg?'gr':'')}${mt('Норма сбережений',sr===null?'—':(sr<0?'−':'')+Math.abs(sr).toFixed(1)+'%','в среднем '+saveRate().pct.toFixed(1)+'%',sr!==null&&sr<0?'rd':'')}${mt('Расходы к доходам',ratio===null?'—':ratio.toFixed(0)+'%',pr===null?'нет данных за прошлый месяц':'прошлый месяц '+pr.toFixed(0)+'%',ratio!==null&&ratio>100?'rd':'')}${mt('Расход в день',el>0?p(perDay):'—',pvDay===null?'':'прошлый месяц '+p(pvDay))}</div>`;
-  let pace='';
-  if(el>0){const spent=ti?Math.min(100,te/ti*100):(te>0?100:0),elp=el/dim*100,over=(ti&&te/ti*100>elp+10)||te>ti;
-    pace=`<div class="c"><div class="hd"><h2>Темп месяца</h2><span class="k">${isCur?'день '+el+' из '+dim:'месяц завершён'}</span></div><div class="pace"><i style="width:${spent}%;background:${over?'var(--rd)':'var(--ac)'}"></i><b style="left:${Math.min(elp,99.5)}%"></b></div>
-    <div class="k" style="margin-top:8px">${ti?'Потрачено '+(te/ti*100).toFixed(0)+'% доходов':'Доходов в этом месяце пока нет'}${isCur?', прошло '+elp.toFixed(0)+'% месяца':''}</div>
-    ${isCur?`<div class="b-m3" style="grid-template-columns:repeat(2,1fr)"><div class="b-mt"><div class="k">Прогноз расходов</div><div class="b-mv ${ti&&fc>ti?'rd':''}">${p(fc)}</div></div><div class="b-mt"><div class="k">Можно тратить в день</div><div class="b-mv">${left>0?p(can):'—'}</div></div></div>`:''}</div>`}
-  const sg=[],E=k=>S.tx.filter(t=>t.type=='expense'&&t.date.startsWith(k)),cs=sumBy(E(m),t=>t.cat),emo=/\p{Extended_Pictographic}\uFE0F?/gu;
-  const keys=[pk];keys.push(prevKey(keys[0]));keys.push(prevKey(keys[1]));const hist=keys.filter(k=>E(k).length);
-  if(hist.length){const avg={};hist.forEach(k=>{const h2=sumBy(E(k),t=>t.cat);Object.keys(h2).forEach(n=>avg[n]=(avg[n]||0)+h2[n]/hist.length)});
-    Object.entries(cs).map(([n,v])=>({n,v,a:avg[n]||0})).filter(x=>x.a>0&&x.v>x.a*1.25&&x.v-x.a>=100).sort((x,y)=>(y.v-y.a)-(x.v-x.a)).slice(0,2).forEach(x=>sg.push({lv:0,i:'⚠️',t:esc(x.n)+': на '+Math.round((x.v/x.a-1)*100)+'% выше среднего за '+hist.length+' мес. ('+p(x.v)+' против '+p(x.a)+')'}))}
-  if(ti&&te>ti)sg.push({lv:0,i:'🚨',t:'Расходы месяца уже превысили доходы на '+p(te-ti)});
-  else if(isCur&&el>=5&&ti&&fc>ti)sg.push({lv:0,i:'📈',t:'При текущем темпе расходы месяца составят '+p(fc)+', это больше доходов ('+p(ti)+')'});
-  if(c.avg&&c.months<3)sg.push({lv:0,i:'🛟',t:'Подушка безопасности: '+c.months.toFixed(1)+' мес. Рекомендуется не меньше 3'});
-  const bx=E(m).sort((a,b)=>b.amount-a.amount)[0];
-  if(bx&&bx.amount>=500&&(!ti||bx.amount>=ti*.2))sg.push({lv:1,i:'💸',t:'Крупная трата: '+esc(((bx.cat||'').replace(emo,'')).trim()||'расход')+' '+p(bx.amount)+(bx.com?' ('+esc(bx.com)+')':'')});
-  if(sr!==null&&sr>=20)sg.push({lv:2,i:'✅',t:'Вы отложили '+sr.toFixed(0)+'% дохода, отличный темп'});
-  if(c.avg&&c.months>=6)sg.push({lv:2,i:'✅',t:'Подушка безопасности '+c.months.toFixed(1)+' мес., запас надёжный'});
-  sg.sort((a,b)=>a.lv-b.lv);
-  const sig=`<div class="c"><h2>Сигналы</h2>${sg.length?sg.slice(0,5).map(x=>`<div class="sg l${x.lv}"><span>${x.i}</span><div>${x.t}</div></div>`).join(''):'<div class="k">Замечаний нет: расходы в пределах обычного.</div>'}</div>`;
-  return strip+pace+sig}
+function spark(vals,color){
+  const n=vals.length;if(n<2)return '';const mn=Math.min(...vals),mx=Math.max(...vals);if(mx==mn&&mx==0)return '<div class="sp0"></div>';
+  const rng=(mx-mn)||1,pts=vals.map((v,i)=>[3+i*94/(n-1),26-(v-mn)/rng*22]),d=smooth(pts),c=color||'var(--ac)';
+  return `<svg class="sp" viewBox="0 0 100 30" preserveAspectRatio="none"><path d="${d} L97,30 L3,30 Z" fill="${c}" fill-opacity=".14"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`}
+const tile=(l,v,s,sp,cls)=>`<div class="kt"><div class="l">${l}</div><div><div class="vv ${cls||''}">${v}</div>${s&&String(s).startsWith('<div')?s:`<div class="ss">${s||''}</div>`}${sp||''}</div></div>`;
+const sery=(keys,fn)=>keys.map(k=>fn(monthFlow(k)));
+const dimOf=k=>new Date(+k.slice(0,4),+k.slice(5,7),0).getDate();
+function cushAt(k){const t=calc(k).total,ex=[k,prevKey(k),prevKey(prevKey(k))].map(x=>monthFlow(x).exp).filter(x=>x>0);return ex.length?t/(ex.reduce((a,b)=>a+b,0)/ex.length):0}
 function dash(m,c){
   const isCur=m==today.slice(0,7),dim=new Date(+m.slice(0,4),+m.slice(5,7),0).getDate(),day=isCur?+today.slice(8):dim,frac=day/dim,left=dim-day+1;
   const fl=monthFlow(m),te=fl.exp,ti=fl.inc,ts=fl.ts;
@@ -346,12 +411,9 @@ function dash(m,c){
   const spent=baseInc?te/baseInc*100:0,el=frac*100,proj=isCur&&day>=3?te/frac:te;
   const allow=isCur&&baseInc>te?(baseInc-te)/left:0;
   const prevRatio=pf[0].inc?pf[0].exp/pf[0].inc*100:null,ratio=ti?te/ti*100:0;
-  const sr=saveRate();
-  const metrics=`<div class="mstrip">
-  <div class="c"><div class="k">Подушка безопасности</div><div><div class="v ${c.avg&&c.months<3?'or':''}">${c.avg?c.months.toFixed(1)+' мес.':'—'}</div><div class="k sqs">${p(c.avg)} расходов в мес.</div></div></div>
-  <div class="c"><div class="k">Норма сбережений</div><div><div class="v">${sr.pct.toFixed(1).replace('-','−')}%</div><div class="k sqs">≈ ${p(sr.avgNet)} в мес.</div></div></div>
-  <div class="c"><div class="k">Расходы к доходам</div><div><div class="v">${ratio.toFixed(0)}%</div><div class="k sqs">${prevRatio==null?'нет данных за прошлый месяц':(ratio>=prevRatio?'▲ ':'▼ ')+Math.abs(ratio-prevRatio).toFixed(0)+' п.п. к прошлому месяцу'}</div></div></div>
-  <div class="c"><div class="k">${isCur?'Можно тратить в день':'Тратили в день'}</div><div><div class="v">${p(isCur?allow:te/dim)}</div><div class="k sqs">${isCur?'до конца месяца · '+left+' дн.':'в среднем за месяц'}</div></div></div></div>`;
+  const sr=saveRate(),k6=monthKeys(6,m);
+  const tDay=isCur?tile('Можно тратить в день',p(allow),'<div class="ss">до конца месяца · '+left+' дн.</div><div class="ss" style="min-height:0;margin-top:2px">в среднем тратите <b style="color:var(--tx)">'+p(day?te/day:0)+'</b> в день</div>',''):tile('Тратили в день',p(te/dim),'в среднем за месяц',spark(k6.map(k=>monthFlow(k).exp/dimOf(k))));
+  const metrics=`<div class="kg">${tile('Подушка безопасности',c.avg?c.months.toFixed(1)+' мес.':'—',p(c.avg)+' расходов в мес.',spark(k6.map(cushAt)),c.avg&&c.months<3?'or':'')}${tile('Норма сбережений',sr.pct.toFixed(1).replace('-','−')+'%','≈ '+p(sr.avgNet)+' в мес.',spark(sery(k6,x=>x.inc?x.net/x.inc*100:0)))}${tile('Расходы к доходам',ratio.toFixed(0)+'%',prevRatio==null?'нет данных за прошлый месяц':(ratio>=prevRatio?'▲ ':'▼ ')+Math.abs(ratio-prevRatio).toFixed(0)+' п.п. к прошлому месяцу',spark(sery(k6,x=>x.inc?x.exp/x.inc*100:0),'var(--rd)'))}${tDay}</div>`;
   const diff=spent-el,verdict=!isCur?'Месяц завершён':diff<=0?'В рамках темпа':diff<=10?'Немного опережаете темп':'Опережаете темп';
   const vcls=!isCur?'k':diff<=0?'gr':diff<=10?'or':'rd';
   const pace=baseInc>0?`<div class="c"><div class="hd"><h2>Темп бюджета</h2><span class="k">${isCur?'день '+day+' из '+dim:MN[+m.slice(5,7)-1]}</span></div>
@@ -371,34 +433,85 @@ function dash(m,c){
   if(isCur&&day>=20&&ts==0&&ti>0)sg.push(['i','💡','В этом месяце ещё не было переводов в сбережения','Норма сбережений в среднем '+sr.pct.toFixed(1)+'% дохода']);
   if(isCur&&baseInc>0&&diff<=0&&te>0&&sg.length<3)sg.push(['o','✅','Вы укладываетесь в темп бюджета','Потрачено '+spent.toFixed(0)+'% при '+el.toFixed(0)+'% прошедшего месяца']);
   const sgh=`<div class="c"><h2>Сигналы</h2>${(sg.length?sg.slice(0,4):[['o','✅','Тревожных сигналов нет','Все показатели в норме']]).map(s=>`<div class="sg ${s[0]}"><span class="sgi">${s[1]}</span><div><b>${s[2]}</b><div class="k">${s[3]}</div></div></div>`).join('')}</div>`;
-  return metrics+'\n  '+pace+'\n  '+sgh}
+  const PX=S.tx.filter(t=>t.type=='expense'&&t.date.startsWith(k1)),pdim=dimOf(k1),prevTot=PX.reduce((s,t)=>s+t.amount,0),prevSame=PX.filter(t=>+t.date.slice(8)<=day).reduce((s,t)=>s+t.amount,0),avgNow=day?te/day:0,avgPrev=prevTot/pdim,pn=MN[+k1.slice(5,7)-1];
+  let pm;
+  if(prevTot>0){
+    const df=te-prevSame,pc=prevSame>0?df/prevSame*100:0,mx2=Math.max(te,prevSame,1),good=df<=0;
+    const vt=Math.abs(pc)<1?'Расходы на уровне прошлого месяца':'Тратите на <b class="'+(good?'gr':'rd')+'">'+Math.abs(pc).toFixed(0)+'% '+(good?'меньше':'больше')+'</b>, чем за тот же срок прошлого месяца';
+    pm=`<div class="c"><div class="hd"><h2>Темп месяца</h2><span class="k">${isCur?'день '+day+' из '+dim:MN[+m.slice(5,7)-1]}</span></div>
+  <div class="k" style="margin-bottom:10px">${vt}</div>
+  <div class="b-lr"><span class="b-ln">Этот месяц${isCur?' · по '+day+'-е число':''}</span><b>${p(te)}</b></div><div class="bt"><div class="bar" style="width:${te/mx2*100}%"></div></div>
+  <div class="b-lr"><span class="b-ln">${pn} · за тот же срок</span><b>${p(prevSame)}</b></div><div class="bt"><div class="bar" style="width:${prevSame/mx2*100}%;background:var(--barc)"></div></div>
+  <div class="mini3" style="margin-top:12px"><div><div class="k">В день сейчас</div><b>${p(avgNow)}</b></div><div><div class="k">В день, ${MS(k1)}</div><b>${p(avgPrev)}</b></div><div><div class="k">${isCur?'Прогноз на месяц':'Итого за месяц'}</div><b class="${proj>prevTot?'rd':'gr'}">${p(proj)}</b></div></div>
+  <div class="k" style="margin-top:8px">Итого за ${pn.toLowerCase()}: ${p(prevTot)}</div></div>`}
+  else pm=`<div class="c"><h2>Темп месяца</h2><div class="k">Нет данных за прошлый месяц для сравнения.</div></div>`;
+  return [metrics,pace,pm,sgh]}
 function home(){
-  const c=calc(),m=hm,mt=S.tx.filter(t=>t.date.startsWith(m));
+  const c=calc(),m=hm,mt=S.tx.filter(t=>t.date.startsWith(m));const D=dash(m,c);
   const inc=sumBy(mt.filter(t=>t.type=='income'),t=>t.cat),ex=mt.filter(t=>t.type=='expense'),
   ti=Object.values(inc).reduce((a,b)=>a+b,0),te=ex.reduce((a,t)=>a+t.amount,0),
   fs=mt.filter(t=>t.type=='fromSav').reduce((a,t)=>a+t.amount,0),ts=mt.filter(t=>t.type=='toSav').reduce((a,t)=>a+t.amount,0);
   return `<div class="gr0"><div class="gt">${greet()}</div><div class="k">Давайте строить ваше финансовое будущее</div></div>
   <div class="bal"><div class="k">Остаток на Приор</div><div class="bvr"><span class="hv">${bigNum(c.prior)}</span><span class="bdg ${ti-te<0?'neg':''}">${ti-te>=0?'▲':'▼'} ${Math.abs(ti?(ti-te)/ti*100:0).toFixed(1)}%</span><span class="k">к доходам месяца</span></div></div>
-  ${homeDash(m,ti,te,ts,fs,c)}
-  ${dash(m,c)}
+  ${D[0]}
   <div class="c"><div class="hd"><h2>Бюджет ${m.slice(0,4)}</h2>${mpick('hm',m,1)}</div>
-  <div class="k">Доходы месяца</div><div class="b-tot">${r(ti)}</div>
+  <div class="k">Доходы месяца</div><div class="b-tot">${r(ti)}</div>${dltM(ti,monthFlow(prevKey(m)).inc,true)}
   <div class="b-split">${INC.map((n,i)=>ti>0&&inc[n]>0?`<i style="width:${inc[n]/ti*100}%;background:${['var(--c1)','var(--c2)','var(--c3)'][i]}"></i>`:'').join('')}</div>
   <div class="b-lg">${INC.map((n,i)=>`<div class="b-lr"><span class="b-dot" style="background:${['var(--c1)','var(--c2)','var(--c3)'][i]}"></span><span class="b-ln">${n}</span><b>${p(inc[n])}</b><span class="k b-pc">${ti?((inc[n]||0)/ti*100).toFixed(0):0}%</span></div>`).join('')}</div>
-  <div class="b-m3"><div class="b-mt"><div class="k">Расходы</div><div class="b-mv rd">${p(te)}</div></div><div class="b-mt"><div class="k">В сбережения</div><div class="b-mv">${p(ts)}</div></div><div class="b-mt"><div class="k">Из сбережений</div><div class="b-mv">${p(fs)}</div></div></div>
+  <div class="b-m3"><div class="b-mt"><div class="k">Расходы</div><div class="b-mv rd">${p(te)}</div>${dltM(te,monthFlow(prevKey(m)).exp,false)}</div><div class="b-mt"><div class="k">В сбережения</div><div class="b-mv">${p(ts)}</div>${dltM(ts,monthFlow(prevKey(m)).ts,true)}</div><div class="b-mt"><div class="k">Из сбережений</div><div class="b-mv">${p(fs)}</div>${dltM(fs,monthFlow(prevKey(m)).fs,false)}</div></div>
   <div class="b-sal ${ti-te<0?'neg':''}"><div><div class="k">Сальдо месяца</div><div class="b-sv">${ti-te>=0?'+':'−'}${p(Math.abs(ti-te))}</div></div><div class="b-sp">${ti?(Math.abs(ti-te)/ti*100).toFixed(0):0}% дохода</div></div>
   <div class="b-sal ${ts-fs<0?'neg':''}" style="margin-top:10px"><div><div class="k">Чистые сбережения месяца</div><div class="b-sv">${ts-fs>=0?'+':'−'}${p(Math.abs(ts-fs))}</div><div class="k">в сбережения − из сбережений · ${ts-fs>=0?'+':'−'}${ti?(Math.abs(ts-fs)/ti*100).toFixed(1):'0.0'}% дохода</div></div><div class="b-sp">${ts-fs>=0?'+':'−'}${calc(m).total>0?(Math.abs(ts-fs)/calc(m).total*100).toFixed(1):'0.0'}% от накоплений</div></div></div>
-  ${recent()}
+  ${D[1]}
+  ${D[2]}
+  ${D[3]}
   <h2 class="sec">Аналитика</h2>
   ${ieCard('Динамика за 6 месяцев',monthKeys(6,m))}
   <div class="c"><h2>Расходы по категориям · ${MN[+m.slice(5,7)-1]}</h2>${catDonut(ex)}</div>
   ${tip(ti,te,m)}
-  <div class="c"><div class="k">Расходы к доходам · ${MN[+m.slice(5,7)-1]}</div><div class="v">${ti?(te/ti*100).toFixed(1):'0.0'}%</div><div class="bt" style="margin-top:8px"><div class="bar" style="width:${Math.min(100,ti?te/ti*100:0)}%"></div></div></div>
   <div class="c"><h2>Сверка остатка Приор</h2><div class="k">Если расчётный остаток не совпадает с реальным, введите фактический: приложение добавит корректировку.</div><div style="display:flex;gap:6px;margin-top:6px"><input type="number" step="0.01" id="rc" placeholder="Фактический остаток"><button data-act="rec">Сверить</button></div></div>
   <div class="c k">Данные хранятся в облаке Telegram и синхронизируются между вашими устройствами. Резервную копию всё равно делайте во вкладке «Категории».</div>`;
 }
 function mpick(key,val,noY){const y=+val.slice(0,4),m=+val.slice(5,7),y0=Math.min(2025,y),y1=Math.max(new Date().getFullYear()+1,y),ys=[];for(let i=y0;i<=y1;i++)ys.push(i);
   return `<span style="margin-left:8px;white-space:nowrap"><select data-mp="${key}" data-y="${y}">${MN.map((n,i)=>`<option value="${i+1}" ${i+1==m?'selected':''}>${n}</option>`).join('')}</select>${noY?'':` <select data-mp="${key}">${ys.map(v=>`<option ${v==y?'selected':''}>${v}</option>`).join('')}</select>`}</span>`}
+let opf={q:'',type:'all',cat:'',who:'',all:false},fqT;
+const opfOn=()=>!!(opf.q||opf.type!='all'||opf.cat||opf.who||opf.all);
+function opMatch(x){
+  if(opf.type=='income'&&x.type!='income')return false;
+  if(opf.type=='expense'&&x.type!='expense')return false;
+  if(opf.type=='sav'&&!(x.type=='toSav'||x.type=='fromSav'||x.type=='sadj'))return false;
+  if(opf.cat&&x.cat!=opf.cat)return false;
+  if(opf.who&&x.who!=opf.who)return false;
+  if(opf.q){const hay=((x.cat||'')+' '+(x.com||'')+' '+(x.sub||'')+' '+(x.who||'')+' '+x.amount+' '+String(x.amount).replace('.',',')+' '+(x.fx!=null?x.fx:'')).toLowerCase();
+    return opf.q.toLowerCase().split(/\s+/).filter(Boolean).every(w=>hay.includes(w))}
+  return true}
+function opFilters(){
+  const cats=catOrder().map(x=>x[0].n),who=[...new Set(S.tx.map(t=>t.who).filter(Boolean))];
+  return `<div class="flt"><input id="fq" type="search" placeholder="Поиск по операциям" value="${esc(opf.q)}">
+  <div class="chips">${[['all','Все'],['income','Доходы'],['expense','Расходы'],['sav','Сбережения']].map(t=>`<button class="chip ${opf.type==t[0]?'on':''}" data-ft="${t[0]}">${t[1]}</button>`).join('')}<button class="chip ${opf.all?'on':''}" data-fa="1">Все месяцы</button></div>
+  <div class="flr"><select data-fc><option value="">Все категории</option>${cats.map(n=>`<option ${opf.cat==n?'selected':''}>${esc(n)}</option>`).join('')}</select><select data-fw><option value="">Все (кто)</option>${who.map(n=>`<option ${opf.who==n?'selected':''}>${esc(n)}</option>`).join('')}</select>${opfOn()?'<button data-fr="1">Сбросить</button>':''}</div></div>`}
+function dltP(c,pv,upGood){return pv>0?`<div class="sqs ${(c>=pv)==upGood?'gr':'rd'}">${c>=pv?'▲':'▼'} ${Math.abs((c-pv)/pv*100).toFixed(0)}% к ${st.mode=='year'?'прошлому году':'прошлому месяцу'}</div>`:'<div class="k sqs">нет данных за прошлый период</div>'}
+function dltM(c,pv,upGood){return pv>0?`<div class="sqs ${(c>=pv)==upGood?'gr':'rd'}">${c>=pv?'▲':'▼'} ${Math.abs((c-pv)/pv*100).toFixed(0)}% к прошлому месяцу</div>`:''}
+function perKeys(){return st.mode=='year'?Array.from({length:12},(_,i)=>st.a+'-'+String(i+1).padStart(2,'0')):monthKeys(6,st.a)}
+function prevPer(){return st.mode=='year'?String(+st.a-1):prevKey(st.a)}
+function wide(l,v,sub,sp){return `<div class="c wk"><div class="wt"><div class="k">${l}</div><div class="wv">${v}</div>${sub||''}</div><div class="wsp">${sp||''}</div></div>`}
+function recurCard(){
+  const end=st.mode=='year'?st.a+'-12':st.a,set=new Set(monthKeys(8,end));
+  const g={};
+  S.tx.filter(t=>t.type=='expense'&&set.has(t.date.slice(0,7))).forEach(t=>{
+    const nc=(t.com||'').toLowerCase().replace(/[0-9.,\s]+/g,' ').trim().slice(0,20),key=(t.cat||'')+'|'+nc,mk=t.date.slice(0,7);
+    const o=g[key]||(g[key]={cat:t.cat,com:t.com||'',m:{},a:[]});o.m[mk]=(o.m[mk]||0)+1;o.a.push(t)});
+  const items=[];
+  Object.values(g).forEach(x=>{
+    const ms=Object.keys(x.m);if(ms.length<3||Math.max(...Object.values(x.m))>2)return;
+    const am=x.a.map(t=>t.amount).sort((a,b)=>a-b),med=am[Math.floor(am.length/2)],mean=am.reduce((s,v)=>s+v,0)/am.length,sd=Math.sqrt(am.reduce((s,v)=>s+(v-mean)**2,0)/am.length);
+    if(mean<=0||sd/mean>0.35)return;
+    const per=x.a.length/ms.length;items.push({cat:x.cat,com:x.com,med,months:ms.length,monthly:med*per,last:x.a.map(t=>t.date).sort().pop()})});
+  items.sort((a,b)=>b.monthly-a.monthly);
+  const top=items.slice(0,8),sum=items.reduce((s,x)=>s+x.monthly,0);
+  if(!top.length)return `<div class="c"><h2>Повторяющиеся траты</h2><div class="k">Пока не найдено: нужны траты, которые повторяются минимум 3 месяца с похожей суммой.</div></div>`;
+  return `<div class="c"><h2>Повторяющиеся траты</h2><div class="k">Обязательный минимум в месяц</div><div class="b-tot" style="margin-bottom:6px">${r(sum)}</div>
+  ${top.map(x=>`<div class="rw"><div class="rm"><div class="rt">${esc(x.cat||'')}</div><div class="k op-s">${x.com?esc(x.com)+' · ':''}${x.months} мес. · послед. ${x.last.slice(8)}.${x.last.slice(5,7)}</div></div><div class="opr"><div class="ra">${p(x.monthly)}</div><div class="k">в мес.</div></div></div>`).join('')}
+  <div class="k" style="margin-top:6px">Найдено по похожим суммам за последние 8 месяцев: ${items.length}.</div></div>`}
 function opSummary(list){
   const inc=list.filter(x=>x.type=='income').reduce((s,x)=>s+x.amount,0),ex=list.filter(x=>x.type=='expense').reduce((s,x)=>s+x.amount,0);
   return `<div class="ops-sum"><div><div class="k">Доходы</div><b class="gr">+${p(inc)}</b></div><div><div class="k">Расходы</div><b class="rd">−${p(ex)}</b></div><div><div class="k">Операций</div><b>${list.length}</b></div></div>`}
@@ -422,7 +535,7 @@ function opList(list){
 function ops(){
   const t=form.type,isT=t=='toSav'||t=='fromSav',cs=catOrder().map(x=>x[0]);
   const first=cs[0]||{n:'',k:'m'};
-  const list=sorted().reverse().filter(x=>x.date.startsWith(om));
+  const list=sorted().reverse().filter(x=>(opf.all||x.date.startsWith(om))&&opMatch(x)),shown=list.slice(0,200);
   const lbl={income:'Доход',expense:'Расход',toSav:'→ Сбережения',fromSav:'← Из сбережений'};
   const lbl2={income:'Доход',expense:'Расход',toSav:'→ Сбережения',fromSav:'← Из сбережений',adj:'Корректировка',sadj:'Корректировка сбережений'};
   const dfm=d=>d.slice(8)+'.'+d.slice(5,7);
@@ -437,8 +550,8 @@ function ops(){
   <label id="rl" ${t=='income'?'style="display:none"':''}>Курс (BYN за 1 ед.)<input type="number" step="0.0001" id="r" inputmode="decimal" placeholder="для USD/EUR"></label>`:''}${t=='income'?'<label id="bl" style="display:none">Сумма в BYN<input type="number" step="0.01" id="b" inputmode="decimal"></label>':''}
   ${t=='expense'?'<label>Кто<select id="w"><option>Семейный</option><option>Илья</option><option>Маша</option></select></label>':''}<label>Комментарий${isT?' *':''}<input id="m" placeholder="${isT?'обязательно':'необязательно'}"></label></div>
   <p class="k" id="pv"></p><button class="p" data-act="add">Добавить</button> <span id="er" class="rd"></span></div>
-  <div class="c"><h2>Операции ${mpick('om',om)}</h2>${opSummary(list)}${opList(list)}
-  <div style="margin-top:10px">${clrAsk?`<span class="rd">Удалить все ${list.length} операций за ${MN[+om.slice(5)-1]}?</span> <button class="p" data-clr="2">Да, удалить</button> <button data-clr="0">Отмена</button>`:(list.length?`<button data-clr="1">Очистить месяц</button>`:'')}</div></div>`;
+  <div class="c"><h2>Операции ${opf.all?'· все месяцы':mpick('om',om)}</h2>${opFilters()}${opSummary(list)}${opList(shown)}${list.length>200?`<div class="k" style="margin-top:8px">Показаны первые 200 из ${list.length}. Уточните поиск.</div>`:''}
+  <div style="margin-top:10px">${clrAsk?`<span class="rd">Удалить все ${list.length} операций за ${MN[+om.slice(5)-1]}?</span> <button class="p" data-clr="2">Да, удалить</button> <button data-clr="0">Отмена</button>`:(list.length&&!opfOn()?`<button data-clr="1">Очистить месяц</button>`:'')}</div></div>`;
 }
 function svDetail(k,name){
   let bal=0;const yr=today.slice(0,4),cc=calc().sv[k];
@@ -451,39 +564,39 @@ function svDetail(k,name){
   <div class="f"><label>Фактическая сумма (${k})<input type="number" step="0.01" id="sa" inputmode="decimal" placeholder="сейчас ${f(cc.a)}"></label>${k!='BYN'?`<label>Стоимость в BYN (по курсам покупки)<input type="number" step="0.01" id="sb" inputmode="decimal" placeholder="сейчас ${f(cc.b)}"></label>`:''}<label>Комментарий<input id="sm"></label></div>
   <p></p><button class="p" data-act="sadj">Применить корректировку</button><p></p>
   <table><tr><th>Дата</th><th>Операция</th><th class="n">Сумма BYN</th>${k!='BYN'?`<th class="n">В валюте</th><th class="n">Курс</th>`:''}<th class="n">Остаток</th><th>Комментарий</th><th></th></tr>${rows.join('')||'<tr><td class="k" colspan=8>Операций нет</td></tr>'}</table><div class="k">Сверху новые. Остаток считается нарастающим итогом.</div></div>`}
-function sav(){return savMain()+'<h2 style="margin:6px 0 10px">🎯 Цели</h2>'+goals()}
+function sav(){return savMain()+goals()}
 function savChart(){
   const c=calc(),it=[['BYN','Белорусский рубль','var(--ac)'],['USD','Доллар США','var(--lime)'],['EUR','Евро','var(--c3)']].map(a=>({k:a[0],n:a[1],col:a[2],v:Math.max(0,c.sv[a[0]].b)})),tot=it.reduce((s,x)=>s+x.v,0);
-  const ex=`<div style="display:flex;flex-direction:column;gap:18px">
-  <div><div class="k">Норма сбережений · в среднем за месяц</div><div class="v">${saveRate().pct.toFixed(1)}%</div><div class="k">≈ ${p(saveRate().avgNet)} в месяц · переводы в сбережения минус снятия, за ${saveRate().n} мес., включая текущий</div></div>
-  <div><div class="k">🛟 Подушка безопасности</div><div class="v">${r(c.avg)}</div><div class="k">расходы одного месяца (среднее за ${c.nm||0} мес., без крупных покупок и текущего месяца)</div>
-  <div class="k" style="margin-top:6px">Накоплений хватит на</div><div class="v ${c.months<3?'or':'gr'}">${c.avg?c.months.toFixed(1)+' мес.':'— (нет расходов)'}</div></div></div>`;
-  if(tot<=0)return `<div class="c"><h2>Накопления</h2>${ex}</div>`;
+  const keys=monthKeys(6,today.slice(0,7)),totals=keys.map(k=>calc(k).total),fl=keys.map(monthFlow),nets=fl.map(x=>x.net),rates=fl.map(x=>x.inc?x.net/x.inc*100:0),cush=keys.map(cushAt),sr=saveRate();
+  const dl=(a,b,fmt,up)=>Math.abs(a-b)<.005?'<div class="k sqs">без изменений к прошлому месяцу</div>':`<div class="sqs ${(a>=b)==up?'gr':'rd'}">${a>=b?'▲':'▼'} ${fmt(Math.abs(a-b))} к прошлому месяцу</div>`;
+  const tiles=`<div class="kg">${tile('Накоплено всего',r(c.total),dl(totals[5],totals[4],p,true),spark(totals,'var(--c1)'))}${tile('Чистые сбережения · месяц',(nets[5]>=0?'+':'−')+r(Math.abs(nets[5])),dl(nets[5],nets[4],p,true),spark(nets,'var(--c1)'),nets[5]<0?'rd':'gr')}${tile('Норма сбережений',sr.pct.toFixed(1).replace('-','−')+'%','≈ '+p(sr.avgNet)+' в мес.',spark(rates,'var(--c2)'))}${tile('Подушка безопасности',c.avg?c.months.toFixed(1)+' мес.':'—',dl(cush[5],cush[4],x=>x.toFixed(1)+' мес.',true),spark(cush,'var(--c3)'),c.avg&&c.months<3?'or':'')}</div>`;
+  if(tot<=0)return tiles;
   let off=25;
-  const arcs=it.filter(x=>x.v>0).map(x=>{const pc=x.v/tot*100,s=`<circle cx="21" cy="21" r="15.9155" fill="none" stroke="${x.col}" stroke-width="6" stroke-dasharray="${pc} ${100-pc}" stroke-dashoffset="${off}"/>`;off-=pc;return s}).join('');
-  return `<div class="c"><h2>Накопления</h2><div style="display:flex;gap:28px;flex-wrap:wrap;align-items:center"><div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;flex:1.2;min-width:280px">
-  <svg viewBox="0 0 42 42" width="170" height="170"><circle cx="21" cy="21" r="15.9155" fill="none" stroke="var(--bd)" stroke-width="6"/>${arcs}<text x="21" y="20.5" text-anchor="middle" font-size="3.6" font-weight="700" fill="var(--tx)">${f(tot)}</text><text x="21" y="25" text-anchor="middle" font-size="2.6" fill="var(--mu)">BYN</text></svg>
-  <div style="flex:1;min-width:200px">${it.map(x=>`<div style="display:flex;align-items:center;gap:8px;padding:6px 0"><span style="width:12px;height:12px;border-radius:3px;background:${x.col};flex:none"></span><span style="flex:1">${x.n}</span><span class="k">${p(x.v)}</span><b style="width:52px;text-align:right">${(x.v/tot*100).toFixed(1)}%</b></div>`).join('')}</div></div><div style="flex:1;min-width:240px">${ex}</div></div>
-  <div class="k" style="margin-top:8px">Доли считаются в BYN по вашим курсам покупки.</div></div>`}
+  const arcs=it.filter(x=>x.v>0).map(x=>{const pc=x.v/tot*100,s=`<circle cx="21" cy="21" r="15.9155" fill="none" stroke="${x.col}" stroke-width="5.5" stroke-dasharray="${Math.max(pc-.8,0)} ${100-Math.max(pc-.8,0)}" stroke-dashoffset="${off}"/>`;off-=pc;return s}).join('');
+  return `<div class="c"><h2>Накопления</h2><div style="display:flex;flex-direction:column;align-items:center;gap:14px">
+  <svg viewBox="0 0 42 42" width="176" height="176"><circle cx="21" cy="21" r="15.9155" fill="none" stroke="var(--bd)" stroke-width="5.5"/>${arcs}<text x="21" y="20.5" text-anchor="middle" font-size="3.6" font-weight="700" fill="var(--tx)">${f(tot)}</text><text x="21" y="25" text-anchor="middle" font-size="2.6" fill="var(--mu)">BYN</text></svg>
+  <div style="width:100%">${it.map(x=>`<div style="display:flex;align-items:center;gap:8px;padding:6px 0"><span style="width:12px;height:12px;border-radius:3px;background:${x.col};flex:none"></span><span style="flex:1">${x.n}</span><span class="k">${p(x.v)}</span><b style="width:52px;text-align:right">${(x.v/tot*100).toFixed(1)}%</b></div>`).join('')}</div></div>
+  <div class="k" style="margin-top:8px">Доли считаются в BYN по вашим курсам покупки.</div></div>`+tiles}
 function savMain(){
-  const c=calc(),n={BYN:'Белорусский рубль',USD:'Доллар США',EUR:'Евро'};
-  return `${savChart()}${savGrowth()}${['BYN','USD','EUR'].map(k=>`<div class="c" style="${svc==k?'border-color:var(--ac)':''}"><div data-sv="${k}" style="cursor:pointer"><div class="k">${n[k]} · операции ${svc==k?'▲':'▼'}</div><div class="v">${k=='BYN'?r(c.sv[k].a):f(c.sv[k].a)+' '+k}</div>${k!='BYN'?`<div class="k">вложено ${p(c.sv[k].b)} · средний курс ${c.sv[k].a>0?f(c.sv[k].b/c.sv[k].a):'—'}</div>`:''}</div>${svc==k?svDetail(k,n[k]):''}</div>`).join('')}`;
+  const c=calc(),n={BYN:'Белорусский рубль',USD:'Доллар США',EUR:'Евро'},hs=monthKeys(6,today.slice(0,7)).map(mk=>calc(mk).sv);
+  return `${savChart()}${savGrowth()}${['BYN','USD','EUR'].map(k=>`<div class="c" style="${svc==k?'border-color:var(--ac)':''}"><div data-sv="${k}" style="cursor:pointer"><div class="k">${n[k]} · операции ${svc==k?'▲':'▼'}</div><div class="v">${k=='BYN'?r(c.sv[k].a):f(c.sv[k].a)+' '+k}</div>${k!='BYN'?`<div class="k">вложено ${p(c.sv[k].b)} · средний курс ${c.sv[k].a>0?f(c.sv[k].b/c.sv[k].a):'—'}</div>`:''}${(()=>{const vs=hs.map(s=>s[k].b),d=vs[5]-vs[4];return `<div style="display:flex;align-items:center;gap:10px;margin-top:8px"><div class="sqs ${d>=0?'gr':'rd'}" style="flex:1">${d>=0?'▲ +':'▼ −'}${p(Math.abs(d))} за месяц</div><div class="wsp" style="width:46%">${spark(vs,'var(--ac)')}</div></div>`})()}</div>${svc==k?svDetail(k,n[k]):''}</div>`).join('')}`;
 }
 function saveRate(){
   const cur=today.slice(0,7),ms=new Set(S.tx.filter(t=>t.type=='income'||t.type=='expense').map(t=>t.date.slice(0,7)));
   let net=0,inc=0;S.tx.forEach(t=>{if(!ms.has(t.date.slice(0,7)))return;if(t.type=='toSav')net+=t.amount;else if(t.type=='fromSav')net-=t.amount;else if(t.type=='income')inc+=t.amount});
   return{n:ms.size,avgNet:net/(ms.size||1),pct:inc?net/inc*100:0}}
+function goalRing(pr,col,done){
+  return `<svg viewBox="0 0 42 42" width="76" height="76" style="flex:none"><circle cx="21" cy="21" r="15.9155" fill="none" stroke="${done?'rgba(255,255,255,.28)':'var(--track)'}" stroke-width="4.5"/><circle cx="21" cy="21" r="15.9155" fill="none" stroke="${col}" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="${pr.toFixed(1)} ${(100-pr).toFixed(1)}" stroke-dashoffset="25"/><text x="21" y="23.4" text-anchor="middle" font-size="7" font-weight="700" fill="${done?'#fff':'var(--tx)'}">${Math.round(pr)}%</text></svg>`}
 function goals(){
-  const c=calc(),{avgNet}=saveRate();
-  return `<div class="c"><h2>Новая цель</h2><div class="f">
-  <label>Название<input id="gn"></label><label>Полная стоимость (BYN)<input type="number" id="gc" inputmode="decimal"></label></div>
-  <p></p><button class="p" data-act="goal">Добавить цель</button></div>
-  ${S.goals.map((g,i)=>{const left=Math.max(g.cost-c.total,0),pr=g.cost?Math.min(100,c.total/g.cost*100):0,mo=avgNet>0?Math.ceil(left/avgNet):null,
-  d=mo!==null?new Date(new Date().getFullYear(),new Date().getMonth()+mo,1):null;
-  return `<div class="c"><div style="display:flex;justify-content:space-between"><b>${esc(g.name)}</b><button class="x" data-gd="${i}">✕</button></div>
-  <div class="k">${p(Math.min(c.total,g.cost))} из ${p(g.cost)} · осталось ${p(left)}</div><div class="bt"><div class="bar" style="width:${pr}%"></div></div>
-  <div style="margin-top:6px">${left==0?'🎉 Накоплено достаточно':mo===null?'<span class="k">Оценить срок нельзя: накопления за период не растут</span>':`≈ ${mo} мес. (до ${MN[d.getMonth()]} ${d.getFullYear()})`}</div></div>`}).join('')||'<div class="c k">Целей пока нет</div>'}`;
-}
+  const c=calc(),{avgNet}=saveRate(),G=S.goals;
+  const head=`<div class="hd" style="margin:14px 0 8px"><h2 style="margin:0">🎯 Цели</h2><button class="p" data-gt="1">${gOpen?'Закрыть':'＋ Новая цель'}</button></div>`;
+  const form=gOpen?`<div class="c gform"><h2>Новая цель</h2><div class="f"><label>Название<input id="gn" placeholder="например, Отпуск"></label><label>Полная стоимость (BYN)<input type="number" id="gc" inputmode="decimal"></label></div><p></p><button class="p" data-act="goal">Добавить цель</button> <button data-gt="1">Отмена</button> <span id="ger" class="rd"></span></div>`:'';
+  const cards=G.map((g,i)=>{
+    const left=Math.max(g.cost-c.total,0),pr=g.cost?Math.min(100,Math.max(0,c.total/g.cost*100)):0,done=left==0,mo=avgNet>0?Math.ceil(left/avgNet):null,d=mo!==null?new Date(new Date().getFullYear(),new Date().getMonth()+mo,1):null;
+    const fresh=g.ts&&Date.now()-g.ts<2592e5,glow=g.ts&&g.ts===st.ng;
+    const stat=done?'🎉 Накоплено достаточно':mo===null?'Срок оценить нельзя: накопления не растут':'≈ '+mo+' мес. · до '+MN[d.getMonth()]+' '+d.getFullYear();
+    return `<div class="gc ${done?'gdone':''} ${fresh?'gfresh':''} ${glow?'gglow':''}"><div class="gtop">${goalRing(pr,done?'#fff':'var(--ac)',done)}<div class="gmain"><div class="gnm">${esc(g.name)}${fresh?'<span class="gbd">Новая</span>':''}</div><div class="gsm">${p(Math.min(c.total,g.cost))} из ${p(g.cost)}</div><div class="gsm">${done?'Цель достигнута':'осталось '+p(left)}</div></div><button class="x" data-gd="${i}" aria-label="Удалить">✕</button></div><div class="gbar"><i style="width:${pr}%"></i></div><div class="gst">${stat}</div></div>`}).join('');
+  return head+form+(G.length?`<div class="k" style="margin-bottom:10px">Прогресс каждой цели считается от всех накоплений: ${r(c.total)}</div>`:'')+(cards||(gOpen?'':'<div class="c k">Целей пока нет. Нажмите «Новая цель», чтобы добавить первую.</div>'))}
 function inP(k){return st.mode=='day'?`<input type="date" data-p="${k}" value="${st[k]}">`:st.mode=='month'?mpick(k,st[k]):`<input type="number" data-p="${k}" value="${st[k]}" style="width:100px">`}
 function def(){const d=new Date(),y=d.getFullYear(),m=d.getMonth();
   if(st.mode=='day'){st.a=today;st.b=new Date(Date.now()-864e5).toISOString().slice(0,10)}
@@ -491,20 +604,20 @@ function def(){const d=new Date(),y=d.getFullYear(),m=d.getMonth();
   else{st.a=String(y);st.b=String(y-1)}}
 if(!st.b)def();
 function incBlock(){
-  const y=iy,N=['Доход Ильи','Доход Маши','Доп. доход'],cl=['var(--ac)','var(--or)','var(--gr)','var(--mu)'];
+  const y=iy,N=['Доход Ильи','Доход Маши','Доп. доход'],cl=['var(--c1)','var(--c2)','var(--c3)','var(--ac)'];
   const v=N.map(()=>Array(12).fill(0));
   S.tx.filter(t=>t.type=='income'&&t.date.startsWith(y)).forEach(t=>{const i=N.indexOf(t.cat);if(i>=0)v[i][+t.date.slice(5,7)-1]+=t.amount});
-  const tot=v[0].map((_,m)=>v[0][m]+v[1][m]+v[2][m]),all=[...v,tot],nm=[...N,'Всего'];
-  const y0=Math.min(2025,+y),y1=Math.max(new Date().getFullYear()+1,+y),ys=[];for(let i=y0;i<=y1;i++)ys.push(i);
-  const dl=d=>d==0?'—':`<span class="${d>0?'gr':'rd'}">${d>0?'+':'−'}${p(Math.abs(d))}</span>`;
+  const tot=v[0].map((_,m)=>v[0][m]+v[1][m]+v[2][m]),all=[...v,tot],nm=[...N,'Всего'],sumT=tot.reduce((a,b)=>a+b,0),mxT=Math.max(...tot,1);
+  const rows=tot.map((x,m)=>{
+    const pv=m?tot[m-1]:0,d=x-pv,seg=v.map((a,i)=>a[m]>0&&x>0?`<i style="width:${a[m]/x*100}%;background:${cl[i]}"></i>`:'').join('');
+    const dl=m&&pv>0&&x>0?`<span class="cx-d ${d>=0?'gr':'rd'}">${d>=0?'▲':'▼'} ${Math.abs(d/pv*100).toFixed(0)}% · ${d>=0?'+':'−'}${p(Math.abs(d))}</span>`:'';
+    return `<div class="cx" style="cursor:default"><div class="cx-h"><span class="cx-n">${MN[m]}${dl}</span><span class="cx-a">${x>0?p(x):'—'}</span></div>${x>0?`<div style="width:${Math.max(x/mxT*100,4)}%"><div class="b-split" style="height:8px">${seg}</div></div>`:'<div class="bt"></div>'}</div>`}).join('');
   return `<div class="c"><h2>Доходы по месяцам ${y}</h2><div class="k">Динамика по источникам</div></div>
   ${yearLine(y)}
-  <div class="g">${all.map((a,i)=>{const mx=Math.max(...a,1),sum=a.reduce((x,z)=>x+z,0),cnt=a.filter(x=>x>0).length;
-    return `<div class="c"><h2>${nm[i]}</h2><div class="k">За год: ${p(sum)}<br>В среднем за месяц с доходом: ${p(cnt?sum/cnt:0)}</div><div class="tr" style="margin-top:8px">${a.map((x,m)=>`<div style="height:${x/mx*100}%;background:${cl[i]}" data-v="${MN[m]}: ${p(x)}"></div>`).join('')}</div><div class="tl">${a.map((x,m)=>`<span>${m+1}</span>`).join('')}</div></div>`}).join('')}</div>
-  <div class="c sc"><table><tr><th>Месяц</th><th class="n">Ильи</th><th class="n">Маши</th><th class="n">Доп. доход</th><th class="n">Всего</th><th class="n">Δ к прошлому мес.</th></tr>
-  ${tot.map((x,m)=>`<tr><td>${MN[m]}</td><td class="n">${p(v[0][m])}</td><td class="n">${p(v[1][m])}</td><td class="n">${p(v[2][m])}</td><td class="n"><b>${p(x)}</b></td><td class="n">${m&&(x||tot[m-1])?dl(x-tot[m-1]):'—'}</td></tr>`).join('')}
-  <tr><td><b>За ${y}</b></td>${all.map(a=>`<td class="n"><b>${p(a.reduce((s,z)=>s+z,0))}</b></td>`).join('')}<td></td></tr></table></div>`}
-const sumA=a=>a.reduce((s,t)=>s+t.amount,0);
+  <div class="g">${all.map((a,i)=>{const sum=a.reduce((x,z)=>x+z,0),cnt=a.filter(x=>x>0).length;
+    return `<div class="c"><h2>${nm[i]}</h2><div class="mini3" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><div class="k">За год</div><b>${p(sum)}</b></div><div><div class="k">Средний месяц с доходом</div><b>${p(cnt?sum/cnt:0)}</b></div></div><div style="margin-top:8px">${barChart(a,MN.map(q=>q.slice(0,3)),{color:cl[i],fmt:q=>p(q)})}</div></div>`}).join('')}</div>
+  <div class="c"><h2>По месяцам · ${y}</h2><div class="lg">${N.map((n,i)=>`<span><i style="background:${cl[i]}"></i>${n}</span>`).join('')}</div>${rows}
+  <div class="b-lr" style="margin-top:6px"><span class="b-ln"><b>Итого за ${y}</b></span><b>${p(sumT)}</b></div></div>`}const sumA=a=>a.reduce((s,t)=>s+t.amount,0);
 function periodDays(){
   if(st.mode=='day')return 1;
   if(st.mode=='month'){const y=+st.a.slice(0,4),m=+st.a.slice(5,7),dim=new Date(y,m,0).getDate();return st.a==today.slice(0,7)?+today.slice(8):dim}
@@ -560,31 +673,6 @@ function niceScale(max){
   const rough=max/4,pw=Math.pow(10,Math.floor(Math.log10(rough))),fr=rough/pw,step=(fr<=1?1:fr<=2?2:fr<=2.5?2.5:fr<=5?5:10)*pw;
   return{max:Math.ceil(max/step-1e-9)*step,step}}
 function balChart(rows,lab){
-  const W=360,H=210,pl=44,pr=8,pt=26,pb=22,n=12,pw=W-pl-pr,cw=pw/n,bw=cw*.56;
-  const tot=rows.map(r=>r.fut?0:r.L+r.sv),sc=niceScale(Math.max(...tot,0)),Y=v=>pt+(H-pt-pb)*(1-v/sc.max),X=i=>pl+cw*i+cw/2;
-  const nt=Math.round(sc.max/sc.step),fmtT=v=>(Math.round(v*100)/100).toLocaleString('ru-RU');
-  let g='',bars='',hit='';
-  for(let k=0;k<=nt;k++){const v=k*sc.step,y=Y(v);g+=`<line x1="${pl}" y1="${y.toFixed(1)}" x2="${W-pr}" y2="${y.toFixed(1)}" stroke="var(--line)" stroke-width="1"/><text x="${pl-5}" y="${(y+3).toFixed(1)}" text-anchor="end" font-size="9" fill="var(--mu)">${fmtT(v)}</text>`}
-  const pts=[];
-  rows.forEach((r,i)=>{
-    const x=X(i);
-    g+=`<text x="${x.toFixed(1)}" y="${H-7}" text-anchor="middle" font-size="9" fill="var(--mu)">${lab[i][0]}</text>`;
-    if(r.fut)return;
-    const t=r.L+r.sv;
-    if(r.L>0)bars+=`<rect x="${(x-bw/2).toFixed(1)}" y="${Y(r.L).toFixed(1)}" width="${bw.toFixed(1)}" height="${(Y(0)-Y(r.L)).toFixed(1)}" rx="3" fill="var(--c1)"/>`;
-    if(r.sv>0)bars+=`<rect x="${(x-bw/2).toFixed(1)}" y="${Y(t).toFixed(1)}" width="${bw.toFixed(1)}" height="${(Y(r.L)-Y(t)).toFixed(1)}" rx="3" fill="var(--rd)"/>`;
-    pts.push([x,Y(t)]);
-    const ln=2+(r.sv>0?1:0)+(r.L>0?1:0),hg=8+ln*13,w=136,bx=Math.min(Math.max(x-w/2,2),W-w-2),by=Math.max(2,Y(t)-hg-8);
-    let tx=`<text x="${(bx+9).toFixed(1)}" y="${(by+15).toFixed(1)}" font-size="9.5" font-weight="700" fill="var(--onac)">${MN[i]}</text>`,yy=28;
-    tx+=`<text x="${(bx+9).toFixed(1)}" y="${(by+yy).toFixed(1)}" font-size="10" fill="var(--onac)">Свои деньги: ${f(r.L)}</text>`;yy+=13;
-    if(r.sv>0){tx+=`<text x="${(bx+9).toFixed(1)}" y="${(by+yy).toFixed(1)}" font-size="10" fill="var(--onac)">Из сбережений: ${f(r.sv)}</text>`;yy+=13}
-    hit+=`<g class="pt"><rect x="${(x-cw/2).toFixed(1)}" y="0" width="${cw.toFixed(1)}" height="${H}" fill="transparent"/><g class="sh"><circle cx="${x.toFixed(1)}" cy="${Y(t).toFixed(1)}" r="5" fill="var(--tx)" stroke="var(--card)" stroke-width="2"/><rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${w}" height="${(yy-13+9).toFixed(1)-by*0}" rx="9" fill="var(--c1)"/>${tx}</g></g>`});
-  let line='',dots='';
-  if(pts.length>1)line=`<path d="${smooth(pts)}" fill="none" stroke="var(--tx)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>`;
-  dots=pts.map(p0=>`<circle cx="${p0[0].toFixed(1)}" cy="${p0[1].toFixed(1)}" r="3.2" fill="var(--card)" stroke="var(--tx)" stroke-width="1.8"/>`).join('');
-  return `<svg class="lc" viewBox="0 0 ${W} ${H}" width="100%" style="display:block">${g}${bars}${line}${dots}${hit}</svg>`}
-function niceStep(mx){const c=[50,100,200,250,500,1000,2000,2500,5000,10000,20000,50000];for(const s of c){if(mx/s<=4)return s}return 100000}
-function balChart(rows,lab){
   const W=360,H=200,pl=42,pr=8,pt=40,pb=24,n=12,pw=W-pl-pr,ph=H-pt-pb,tot=rows.map(r=>r.L+r.P),mx=Math.max(...tot,1),step=niceStep(mx),ymax=Math.max(step,Math.ceil(mx/step)*step);
   const X=i=>pl+(i+.5)*pw/n,Y=v=>pt+ph*(1-v/ymax),bw=pw/n*.56,ax=v=>v>=1000?(v/1000).toLocaleString('ru-RU',{maximumFractionDigits:1})+'к':String(v);
   let g='';for(let t=0;t<=Math.round(ymax/step);t++){const v=t*step,y=Y(v);g+=`<line x1="${pl}" y1="${y.toFixed(1)}" x2="${W-pr}" y2="${y.toFixed(1)}" stroke="var(--line)"/><text x="${pl-6}" y="${(y+3).toFixed(1)}" text-anchor="end" font-size="9" fill="var(--mu)">${ax(v)}</text>`}
@@ -613,35 +701,32 @@ function statBal(){
     if(L==0&&P>0)cls='rd';
     return{k,fut:false,L,P,tag,cls}});
   const done=rows.filter(r=>!r.fut),pos=done.filter(r=>r.L>0),avg=pos.length?pos.reduce((s,r)=>s+r.L,0)/pos.length:0,mxr=done.reduce((b,r)=>r.L>(b?b.L:0)?r:b,null);
-  const curRow=rows.find(r=>r.k==cur);
-  return `<div class="sq"><div class="c"><div class="k">Остаток на 1 число · ${MN[+cur.slice(5,7)-1]}</div><div><div class="v">${curRow?p(curRow.L):'—'}</div>${curRow&&curRow.P>0?`<div class="rd sqs">+ ${p(curRow.P)} из сбережений</div>`:''}</div></div>
-  <div class="c"><div class="k">Средний остаток · ${Y}</div><div><div class="v">${p(avg)}</div><div class="k sqs">${mxr&&mxr.L>0?'максимум '+p(mxr.L)+' · '+MN[+mxr.k.slice(5,7)-1]:'остатков не было'}</div></div></div></div>
+  const curRow=rows.find(r=>r.k==cur),vals=rows.map(r=>r.fut?0:r.L);
+  return `<div class="kg k2">${tile('Остаток на 1 число · '+MN[+cur.slice(5,7)-1],curRow?p(curRow.L):'—',(curRow&&curRow.P>0?`<div class="ss rd">+ ${p(curRow.P)} из сбережений</div>`:'')+(()=>{const pr=rows.find(r=>r.k==prevKey(cur));return pr&&curRow?(Math.abs(curRow.L-pr.L)<.005?'':`<div class="sqs ${curRow.L>=pr.L?'gr':'rd'}">${curRow.L>=pr.L?'▲ +':'▼ −'}${p(Math.abs(curRow.L-pr.L))} к прошлому месяцу</div>`):''})(),spark(vals))}${tile('Средний остаток · '+Y,p(avg),mxr&&mxr.L>0?'максимум '+p(mxr.L)+' · '+MN[+mxr.k.slice(5,7)-1]:'остатков не было',spark(vals))}</div>
   <div class="c"><h2>Остатки по месяцам · ${Y}</h2><div class="k" style="margin-bottom:6px">Деньги на счёте Приор 1-го числа месяца. Линия соединяет итоговые значения месяцев.</div>${balChart(rows,lab)}
   <div class="lg" style="margin-top:6px"><span><i style="background:var(--ac)"></i>Свои деньги</span><span><i style="background:var(--rd)"></i>Деньги из сбережений</span><span><i style="background:var(--c2)"></i>Линия итога</span></div></div>
   <div class="c"><h2>Куда уходит остаток</h2><table class="bt4"><tr><th>Месяц</th><th class="n">Остаток</th><th>Куда</th></tr>${done.map(r=>`<tr><td>${lab[+r.k.slice(5,7)-1]}</td><td class="n">${r.L==0&&r.P>0?`<span class="rd">${f(r.P)}</span>`:f(r.L)+(r.P>0?`<div class="rd">+${f(r.P)}</div>`:'')}</td><td class="wrap ${r.cls}">${r.tag}</td></tr>`).join('')||'<tr><td class="k" colspan=3>Нет данных</td></tr>'}</table>
   <div class="k" style="margin-top:8px">Остаток: деньги, оставшиеся на счёте 1-го числа (BYN). Красным показаны деньги, снятые из сбережений и не потраченные. Куда: перевёл ли за месяц в сбережения не меньше этого остатка.</div></div>`}
 function statOv(A,I,ta,ti){
-  const pr=st.mode=='year'?String(+st.a-1):prevKey(st.a),pI=sumA(S.tx.filter(t=>t.type=='income'&&t.date.startsWith(pr))),pE=sumA(S.tx.filter(t=>t.type=='expense'&&t.date.startsWith(pr)));
+  const ks=st.mode=='year'?Array.from({length:12},(_,q)=>st.a+'-'+String(q+1).padStart(2,'0')):monthKeys(6,st.a),pr=st.mode=='year'?String(+st.a-1):prevKey(st.a),pI=sumA(S.tx.filter(t=>t.type=='income'&&t.date.startsWith(pr))),pE=sumA(S.tx.filter(t=>t.type=='expense'&&t.date.startsWith(pr)));
   const dlt=(c,pv,upGood)=>pv>0?`<div class="sqs ${(c>=pv)==upGood?'gr':'rd'}">${c>=pv?'▲':'▼'} ${Math.abs((c-pv)/pv*100).toFixed(0)}% к ${st.mode=='year'?'прошлому году':'прошлому месяцу'}</div>`:'<div class="k sqs">нет данных за прошлый период</div>';
   const ns=S.tx.filter(t=>t.date.startsWith(st.a)&&(t.type=='toSav'||t.type=='fromSav')).reduce((s,t)=>s+(t.type=='toSav'?t.amount:-t.amount),0);
   const ca=sumBy(A,t=>t.cat),top=Object.entries(ca).sort((a,b)=>b[1]-a[1]).slice(0,3),tm=top.length?top[0][1]:1;
   const nd=periodDays();let chart='';
   if(st.mode=='year')chart=ieCard('Доходы и расходы по месяцам',Array.from({length:12},(_,i)=>st.a+'-'+String(i+1).padStart(2,'0')));
-  else if(st.mode=='month'){const n=new Date(+st.a.slice(0,4),+st.a.slice(5,7),0).getDate();chart=ieCard('Доходы и расходы по дням',Array.from({length:n},(_,i)=>st.a+'-'+String(i+1).padStart(2,'0')),Array.from({length:n},(_,i)=>String(i+1)))}
+  else if(st.mode=='month'){const n=new Date(+st.a.slice(0,4),+st.a.slice(5,7),0).getDate();chart=cumCard(st.a)}
   else{const L=S.tx.filter(t=>t.date==st.a);chart=`<div class="c"><h2>Операции дня</h2>${opRows(L)||'<div class="k">В этот день операций нет</div>'}</div>`}
-  return `<div class="sq"><div class="c"><div class="k">Доходы</div><div><div class="v">${r(ti)}</div>${dlt(ti,pI,true)}</div></div>
-  <div class="c"><div class="k">Расходы</div><div><div class="v">${r(ta)}</div>${dlt(ta,pE,false)}</div></div>
-  <div class="c"><div class="k">Сальдо</div><div><div class="v ${ti-ta<0?'rd':'gr'}">${ti-ta>=0?'+':'−'}${p(Math.abs(ti-ta))}</div><div class="k sqs">${(ti?((ti-ta)/ti*100).toFixed(1):'0.0').replace('-','−')}% дохода</div></div></div>
-  <div class="c"><div class="k">Чистые сбережения</div><div><div class="v ${ns<0?'rd':'gr'}">${ns>=0?'+':'−'}${p(Math.abs(ns))}</div><div class="k sqs">${(ti?(ns/ti*100).toFixed(1):'0.0').replace('-','−')}% дохода</div></div></div></div>
+  return `<div class="kg">${tile('Доходы',r(ti),dlt(ti,pI,true),spark(sery(ks,x=>x.inc),'var(--gr)'))}${tile('Расходы',r(ta),dlt(ta,pE,false),spark(sery(ks,x=>x.exp),'var(--rd)'))}${tile('Сальдо',(ti-ta>=0?'+':'−')+r(Math.abs(ti-ta)),(ti?((ti-ta)/ti*100).toFixed(1):'0.0').replace('-','−')+'% дохода',spark(sery(ks,x=>x.saldo)),ti-ta<0?'rd':'gr')}${tile('Чистые сбережения',(ns>=0?'+':'−')+r(Math.abs(ns)),(ti?(ns/ti*100).toFixed(1):'0.0').replace('-','−')+'% дохода',spark(sery(ks,x=>x.net)),ns<0?'rd':'gr')}</div>
   <div class="c"><div class="k">Расходы к доходам</div><div class="v">${ti?(ta/ti*100).toFixed(1):'0.0'}%</div><div class="bt" style="margin-top:8px"><div class="bar" style="width:${Math.min(100,ti?ta/ti*100:0)}%"></div></div><div class="k" style="margin-top:6px">В среднем ${p(ta/nd)} в день</div></div>
   ${chart}
   <div class="c"><h2>Главные категории расходов</h2>${top.map(([n,v])=>`<div class="b-lr"><span class="b-ln">${esc(n)}</span><b>${p(v)}</b><span class="k b-pc">${ta?(v/ta*100).toFixed(0):0}%</span></div><div class="bt" style="margin-bottom:6px"><div class="bar" style="width:${v/tm*100}%"></div></div>`).join('')||'<div class="k">Нет расходов за период</div>'}<div class="k" style="margin-top:6px">Подробнее: вкладка «Расходы»</div></div>`}
-function catList(A,names,ca,ta,mx){
+function catList(A,names,ca,ta,mx,pc){
+  pc=pc||{};
   if(!names.length)return '<div class="k">Нет данных</div>';
   st.cx=st.cx||{};
   return names.map(n=>{
     const open=!!st.cx[n],list=A.filter(t=>t.cat==n).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
-    return `<div class="cx" data-cxn="${esc(n)}"><div class="cx-h"><span class="cx-n">${esc(n)}</span><span class="k">${list.length}</span><span class="cx-a">${p(ca[n])}</span><span class="cx-p">${ta?((ca[n]||0)/ta*100).toFixed(1):'0.0'}%</span><span class="cx-ar">${open?'▲':'▼'}</span></div><div class="bt"><div class="bar" style="width:${(ca[n]||0)/mx*100}%"></div></div></div>`
+    return `<div class="cx" data-cxn="${esc(n)}"><div class="cx-h"><span class="cx-n">${esc(n)}${pc[n]>0&&Math.abs((ca[n]-pc[n])/pc[n])>=.01?`<span class="cx-d ${ca[n]>pc[n]?'rd':'gr'}">${ca[n]>pc[n]?'▲':'▼'} ${Math.abs((ca[n]-pc[n])/pc[n]*100).toFixed(0)}%</span>`:''}</span><span class="k">${list.length}</span><span class="cx-a">${p(ca[n])}</span><span class="cx-p">${ta?((ca[n]||0)/ta*100).toFixed(1):'0.0'}%</span><span class="cx-ar">${open?'▲':'▼'}</span></div><div class="bt"><div class="bar" style="width:${(ca[n]||0)/mx*100}%"></div></div></div>`
     +(open?`<div class="cx-l">${list.map(t=>`<div class="cx-r"><span class="k">${t.date.slice(8)}.${t.date.slice(5,7)}</span><span class="cx-c">${esc(t.com||'—')}</span><b>${p(t.amount)}</b></div>`).join('')}</div>`:'')}).join('')}
 function cmpData(){
   const Y=st.a.slice(0,4),m={};
@@ -653,12 +738,17 @@ function catByMonth(){
   const {Y,m,names,sel}=cmpData(),col=['var(--d1)','var(--d2)','var(--d3)','var(--d4)','var(--d5)','var(--d6)'];
   if(!names.length)return `<div class="c"><h2>Категории по месяцам · ${Y}</h2><div class="k">Нет расходов за этот год</div></div>`;
   const short=n=>n.replace(/\p{Extended_Pictographic}\uFE0F?/gu,'').trim()||n;
-  const chips=names.slice(0,18).map(n=>{const k=sel.indexOf(n);return `<button class="chip ${k>=0?'on':''}" data-cmp="${esc(n)}">${k>=0?`<i class="cd" style="background:${col[k]}"></i>`:''}${esc(n)}</button>`}).join('');
-  const chart=sel.length?lineChart(sel.map((n,i)=>({name:short(n),color:col[i],vals:m[n]})),MN.map(x=>x.slice(0,3)),v=>f(v)):'<div class="k">Выберите категории для сравнения</div>';
+  const chips=names.slice(0,18).map(n=>{const k=sel.indexOf(n);return `<button class="chip ${k>=0?'on':''}" data-cmp="${esc(n)}">${esc(n)}</button>`}).join('');
+  const chart=sel.length?`<div class="lg">${sel.map((n,i)=>`<span><i style="background:${col[i]}"></i>${esc(short(n))}</span>`).join('')}</div>`+lineChart(sel.map((n,i)=>({name:short(n),color:col[i],vals:m[n]})),MN.map(x=>x.slice(0,3)),v=>f(v)):'<div class="k">Выберите категории для сравнения</div>';
   const rows=names.slice(0,15).map(n=>{const mx=Math.max(...m[n],1);return `<div class="hm"><span class="hn">${esc(n)}</span>${m[n].map((v,i)=>`<i style="background:${v>0?'var(--ac)':'var(--track)'};opacity:${v>0?(.15+.85*v/mx).toFixed(2):.5}" data-v="${MN[i].slice(0,3)}: ${p(v)}"></i>`).join('')}</div>`}).join('');
   return `<div class="c"><h2>Категории по месяцам · ${Y}</h2><div class="k" style="margin-bottom:8px">Нажмите на категории, чтобы сравнить их на графике (до 6)</div><div class="chips">${chips}</div><div style="margin-top:8px">${chart}</div>
-  <div class="k" style="margin:12px 0 4px">Тепловая карта: чем темнее клетка, тем больше трат категории в этом месяце (внутри своей строки)</div>
-  <div class="hm hh"><span class="hn"></span>${MN.map(x=>`<i>${x[0]}</i>`).join('')}</div>${rows}</div>`}
+  </div>`}
+function dayCard(v){
+  const cur=st.a==today.slice(0,7),n=cur?+today.slice(8):v.length,vs=v.slice(0,n),tot=vs.reduce((a,b)=>a+b,0),mx=Math.max(...vs,0),mi=vs.indexOf(mx),free=vs.filter(x=>x==0).length;
+  const gm=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'][+st.a.slice(5,7)-1];
+  return `<div class="c"><div class="hd"><h2>Траты по дням</h2><span class="k">${n} дн.</span></div>
+  ${lineChart([{name:'Траты',vals:vs,color:'var(--c2)'}],vs.map((_,i)=>String(i+1)),x=>p(x))}
+  <div class="mini3" style="margin-top:10px"><div><div class="k">Самый затратный</div><b>${mx>0?(mi+1)+' '+gm+' · '+p(mx):'—'}</b></div><div><div class="k">Дней без трат</div><b>${free} из ${n}</b></div><div><div class="k">В среднем в день</div><b>${p(n?tot/n:0)}</b></div></div></div>`}
 function statEx(A,ta){
   const ca=sumBy(A,t=>t.cat),names=Object.keys(ca).sort((x,y)=>(ca[y]||0)-(ca[x]||0)),mx=Math.max(...names.map(n=>ca[n]||0),1);
   const must=A.filter(t=>t.kind=='m').reduce((s,t)=>s+t.amount,0);
@@ -666,20 +756,23 @@ function statEx(A,ta){
   if(st.mode!='day'){const n=st.mode=='month'?new Date(+st.a.slice(0,4),+st.a.slice(5),0).getDate():12,v=Array(n).fill(0);
     A.forEach(t=>{const i=st.mode=='month'?+t.date.slice(8)-1:+t.date.slice(5,7)-1;v[i]+=t.amount});
     const m=Math.max(...v,1);
-    tr=`<div class="c"><h2>${st.mode=='month'?'Траты по дням':'Траты по месяцам'}</h2><div class="tr">${v.map((x,i)=>`<div class="${x==m&&x>0?'mx':''}" style="height:${x/m*100}%" data-v="${st.mode=='year'?MN[i]:(i+1)+'.'+st.a.slice(5,7)}: ${p(x)}"></div>`).join('')}</div><div class="tl">${v.map((x,i)=>`<span>${i+1}</span>`).join('')}</div></div>`}
+    tr=st.mode=='month'?dayCard(v):`<div class="c"><h2>${st.mode=='month'?'Траты по дням':'Траты по месяцам'}</h2>${barChart(v,v.map((x,i)=>st.mode=='year'?MN[i].slice(0,3):String(i+1)),{fmt:q=>p(q)})}</div>`}
   const wd=Array(7).fill(0);A.forEach(t=>{wd[(new Date(t.date).getDay()+6)%7]+=t.amount});const wm=Math.max(...wd,1);
   const top=[...A].sort((x,y)=>y.amount-x.amount).slice(0,5);
-  return `<div class="c"><div class="k">Расходы за период</div><div class="v">${r(ta)}</div></div>
+  const pv=prevPer(),PA=S.tx.filter(t=>t.type=='expense'&&t.date.startsWith(pv)),pE=sumA(PA),pc=sumBy(PA,t=>t.cat);
+  const nd=periodDays();
+  return `<div class="kg k2">${tile('Расходы за период',r(ta),dltP(ta,pE,false),spark(perKeys().map(k=>monthFlow(k).exp),'var(--c2)'))}${tile('Средний расход в день',r(ta/nd),A.length+' операций · средний чек '+p(A.length?ta/A.length:0),spark(perKeys().map(k=>monthFlow(k).exp/dimOf(k)),'var(--c2)'))}</div>
   <div class="c"><h2>Структура расходов</h2>${catDonut(A)}</div>
-  <div class="c"><h2>По категориям</h2>${catList(A,names,ca,ta,mx)}</div>
+  <div class="c"><h2>По категориям</h2>${catList(A,names,ca,ta,mx,pc)}</div>
+  ${recurCard()}
   ${catByMonth()}
-  <div class="c"><h2>Обязательные и необязательные</h2><div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">${ta>0?donut([{v:must,col:'var(--c1)'},{v:ta-must,col:'var(--c2)'}],(must/ta*100).toFixed(0)+'%','обязательные'):''}<div style="flex:1;min-width:200px">${ta>0?legendRows([{n:'Обязательные · '+p(must),v:must,col:'var(--c1)'},{n:'Необязательные · '+p(ta-must),v:ta-must,col:'var(--c2)'}],ta):'<div class="k">Нет расходов за период</div>'}</div></div></div>
+  <div class="c"><h2>Обязательные и необязательные</h2><div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">${ta>0?donut([{v:must,col:'var(--c1)'},{v:ta-must,col:'var(--c2)'}],(must/ta*100).toFixed(0)+'%','обязательные'):''}<div style="flex:1;min-width:140px">${ta>0?legendRows([{n:'Обязательные · '+p(must),v:must,col:'var(--c1)'},{n:'Необязательные · '+p(ta-must),v:ta-must,col:'var(--c2)'}],ta):'<div class="k">Нет расходов за период</div>'}</div></div></div>
   ${tr}
   <div class="c"><h2>По дням недели</h2>${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map((d,i)=>`<div style="display:flex;gap:8px;align-items:center;padding:3px 0"><span style="width:24px">${d}</span><div class="bt" style="flex:1"><div class="bar" style="width:${wd[i]/wm*100}%"></div></div><span class="k" style="width:90px;text-align:right">${p(wd[i])}</span></div>`).join('')}</div>
   <div class="c sc"><h2>Кто тратил</h2><table>${Object.entries(sumBy(A,t=>t.who||'—')).sort((x,y)=>y[1]-x[1]).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="n">${p(v)}</td><td class="n">${ta?(v/ta*100).toFixed(0):0}%</td></tr>`).join('')||'<tr><td class="k">Нет данных</td></tr>'}</table></div>
   <div class="c sc"><h2>Топ-5 крупных трат</h2><table>${top.map(t=>`<tr><td>${t.date.slice(8)}.${t.date.slice(5,7)}</td><td>${esc(t.cat)}</td><td>${esc(t.com)}</td><td class="n">${p(t.amount)}</td></tr>`).join('')||'<tr><td class="k">Нет данных</td></tr>'}</table></div>`}
 function statIn(I,ti){
-  const head=`<div class="c"><div class="k">Доходы за период</div><div class="b-tot">${r(ti)}</div>${incSplit(I,ti)}</div>`;
+  const pIn=sumA(S.tx.filter(t=>t.type=='income'&&t.date.startsWith(prevPer()))),pk=perKeys().map(k=>monthFlow(k).inc),avgI=pk.length?pk.reduce((a,b)=>a+b,0)/pk.length:0,head=`<div class="kg k2">${tile('Доходы за период',r(ti),dltP(ti,pIn,true),spark(pk,'var(--c1)'))}${tile('Средний доход в месяц',r(avgI),'за '+pk.length+' мес.',spark(pk,'var(--c1)'))}</div><div class="c">${incSplit(I,ti)}</div>`;
   if(st.mode=='day')return head+`<div class="c"><h2>Доходы дня</h2>${opRows(I)||'<div class="k">В этот день доходов нет</div>'}</div>`;
   return head+incBlock()}
 function stat(){
@@ -692,15 +785,16 @@ function catOrder(){
   return S.cats.map((c,i)=>[c,i,cnt[c.n]||0]).sort((a,b)=>b[2]-a[2]||a[0].n.localeCompare(b[0].n))}
 function cats(){
   const th=document.documentElement.getAttribute('data-theme');
-  return `<h2 class="sec" style="margin-top:4px">Настройки</h2><div class="c"><h2>Версия дизайна</h2><div class="thg">${[['light','Светлая','#1c4a38','#f3f2ea'],['lavender','Лаванда','#6a4df0','#f1eefb'],['violet','Фиолетовая','#9b87ff','#060608'],['dark','Изумрудная','#4cc08f','#0b1914'],['lime','Лайм','#e6f36a','#121211']].map(t=>`<button class="th ${th==t[0]?'on':''}" data-tv="${t[0]}"><span class="sw" style="background:linear-gradient(135deg,${t[3]} 50%,${t[2]} 50%)"></span>${t[1]}</button>`).join('')}</div></div>
+  return `<h2 class="sec" style="margin-top:4px">Настройки</h2><div class="c"><h2>Версия дизайна</h2><div class="thg">${[['light','Светлая','#1c4a38','#ffffff'],['lavender','Лаванда','linear-gradient(135deg,#5a3df0,#9b7bff)','#ffffff'],['violet','Фиолетовая','linear-gradient(135deg,#3326ff,#c4a8ff)','#ffffff'],['dark','Изумрудная','#4cc08f','#06241a'],['lime','Лайм','#e6f36a','#171a05']].map(t=>`<button class="th ${th==t[0]?'on':''}" data-tv="${t[0]}" style="background:${t[2]};color:${t[3]}">${th==t[0]?'✓ ':''}${t[1]}</button>`).join('')}</div></div>
   <div class="c"><h2>Синхронизация</h2><div class="k">${typeof CS!=='undefined'&&CS?(lastErr?'Ошибка: '+esc(lastErr):'Облако Telegram подключено. Последняя синхронизация: '+(lastSync||'ещё не было')):'Облако Telegram недоступно: откройте приложение через бота в Telegram.'}${TG&&TG.version?' · Telegram API '+esc(TG.version):''}</div>
+  <div class="k" style="margin-top:6px">Версия приложения: ${VER} · операций на устройстве: ${S.tx.length}${cloudInfo?' · в облаке: '+cloudInfo.tx+' (обновлено '+new Date(cloudInfo.ts).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+')':''}</div>
   <div class="k" style="margin-top:6px">Если на устройствах разные данные: на том, где данные верные, нажмите «Отправить», на остальных «Загрузить».</div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="p" data-act="cpush">Отправить в облако с этого устройства</button><button data-act="cpull">Загрузить из облака</button></div></div>
   <div class="c"><h2>Категории расходов</h2><div class="f"><label>Название<input id="cn" placeholder="например, Путешествия ✈️"></label>
   <label>Тип<select id="ck"><option value="m">Обязательный</option><option value="o">Необязательный</option></select></label></div><p></p><button class="p" data-act="cat">Добавить категорию</button></div>
   <div class="c"><div class="k" style="margin-bottom:6px">Название и тип сохраняются сразу после изменения и применяются ко всем внесённым тратам этой категории. Категории расположены по частоте использования, число справа от названия показывает количество трат.</div>${catOrder().map(([c,i,n])=>`<div class="cr"><input data-cn="${i}" value="${esc(c.n)}"><span class="k cr-n" title="Количество трат">${n}</span><select data-ck="${i}"><option value="m" ${c.k=='m'?'selected':''}>Обязат.</option><option value="o" ${c.k=='o'?'selected':''}>Необяз.</option></select><button class="x" data-cd="${i}" aria-label="Удалить">✕</button></div>`).join('')}
   <p class="k">Удаление категории не стирает внесённые траты.</p></div>
-  <div class="c"><h2>Резервная копия</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button data-act="exp">Показать данные (JSON)</button> <button data-act="imp">Загрузить из JSON</button></div><textarea id="js" style="width:100%;height:90px;margin-top:8px;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px"></textarea></div>`;
+  <div class="c"><h2>Резервная копия</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button data-act="exp">Показать данные (JSON)</button> <button data-act="imp">Заменить данными из JSON</button> <button data-act="mrg">Добавить из JSON</button></div><div class="k" style="margin-top:6px">«Заменить» стирает текущие данные на устройстве и в облаке. «Добавить» только дописывает недостающие операции, ничего не удаляя.</div><textarea id="js" style="width:100%;height:90px;margin-top:8px;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px"></textarea></div>`;
 }
 document.addEventListener('click',e=>{const ct=e.target.closest&&e.target.closest('.pt,.tr>div,.hm i,.nbc,.bhv');
   document.querySelectorAll('.pt.act,.tr>div.act,.hm i.act,.nbc.act,.bhv.act').forEach(x=>{if(x!==ct)x.classList.remove('act')});if(ct)ct.classList.toggle('act')});
@@ -715,8 +809,11 @@ document.addEventListener('click',e=>{
   else if(d.m){st.mode=d.m;def()}
   else if(d.del){S.tx=S.tx.filter(t=>t.id!=d.del);save()}
   else if(d.big){const x=S.tx.find(t=>t.id==d.big);if(x){x.big=!x.big;save()}}
+  else if(d.ft){opf.type=d.ft}
+  else if(d.fa){opf.all=!opf.all}
+  else if(d.fr){opf={q:'',type:'all',cat:'',who:'',all:false}}
   else if(d.stt){st.tab=d.stt}
-  else if(d.act=='cpush'){S.ts=Date.now();try{localStorage.setItem('fin1',JSON.stringify(S))}catch(e){}cache={};push()}
+  else if(d.act=='cpush'){S.ts=Date.now();try{localStorage.setItem('fin1',JSON.stringify(S))}catch(e){}cache={};push(true)}
   else if(d.act=='cpull'){pull(true)}
   else if(d.cmp){const sel=cmpData().sel,k=sel.indexOf(d.cmp);st.cmp=k>=0?sel.filter(n=>n!=d.cmp):[...sel,d.cmp].slice(-6)}
   else if(d.pk){st.pk=!st.pk}
@@ -741,10 +838,11 @@ document.addEventListener('click',e=>{
   else if(d.gd){S.goals.splice(+d.gd,1);save()}
   else if(d.gp){const v=+$('#gp'+d.gp).value;if(v>0){S.goals[+d.gp].saved+=v;save()}}
   else if(d.act=='add'){if(!add())return}
-  else if(d.act=='goal'){const n=$('#gn').value.trim(),c=+$('#gc').value;if(!n||!c)return;S.goals.push({name:n,cost:c});save()}
+  else if(d.act=='goal'){const n=$('#gn').value.trim(),c=+$('#gc').value;if(!n||!c){const e=$('#ger');if(e)e.textContent='Введите название и стоимость';return}const ts=Date.now();S.goals.push({name:n,cost:c,ts});gOpen=false;st.ng=ts;setTimeout(()=>{st.ng=null},3500);save()}
   else if(d.act=='cat'){const n=$('#cn').value.trim();if(!n)return;S.cats.push({n,k:$('#ck').value});save()}
   else if(d.act=='exp'){$('#js').value=JSON.stringify(S);return}
-  else if(d.act=='imp'){try{const o=JSON.parse($('#js').value);if(o.tx){S=mig(o);save()}}catch(x){return}}
+  else if(d.act=='imp'){try{const o=JSON.parse($('#js').value);if(o.tx){S=mig(o);save();clearTimeout(pushT);cache={};push(true)}}catch(x){return}}
+  else if(d.act=='mrg'){try{const o=JSON.parse($('#js').value);if(o.tx){S=mergeS(S,mig(o));save()}}catch(x){return}}
   else if(d.act=='seed'){S=seed();save()}
   else if(d.act=='rec'){const v=parseFloat($('#rc').value);if(isNaN(v))return;const df=v-calc().prior;if(Math.abs(df)>=0.005){S.tx.push({id:S.nid++,type:'adj',date:today,amount:Math.round(df*100)/100,com:'Сверка остатка Приор'});save()}}
   else return;
@@ -759,6 +857,8 @@ function saveCat(i){
 document.addEventListener('change',e=>{
   const t=e.target;
   if(t.dataset.cn!==undefined||t.dataset.ck!==undefined){saveCat(+(t.dataset.cn!==undefined?t.dataset.cn:t.dataset.ck));return}
+  if(t.dataset.fc!==undefined){opf.cat=t.value;render();return}
+  if(t.dataset.fw!==undefined){opf.who=t.value;render();return}
   if(t.dataset.ec){const x=S.tx.find(z=>z.id==t.dataset.ec);if(x){x.cat=t.value;const cc=S.cats.find(c=>c.n==x.cat);if(cc)x.kind=cc.k;save();render()}return}
   if(t.dataset.ic){const x=S.tx.find(z=>z.id==t.dataset.ic);if(x){x.cat=t.value;save();render()}return}
   if(t.dataset.iy){iy=t.value;render();return}
@@ -784,7 +884,8 @@ function upd(){
   else if(form.type=='toSav'&&c!='BYN'){const a=+$('#a').value,r=+$('#r').value;
     pv.textContent=a>0&&r>0?'С Приор спишется '+p(a*r):'Укажите курс покупки: сколько BYN вы платите за 1 '+c}
   else pv.textContent=''}
-document.addEventListener('input',e=>{const id=e.target.id;if(id=='a'||id=='r'||id=='b'){
+document.addEventListener('input',e=>{if(e.target.id=='fq'){opf.q=e.target.value;clearTimeout(fqT);fqT=setTimeout(()=>{render();const el=$('#fq');if(el){el.focus();const n=el.value.length;try{el.setSelectionRange(n,n)}catch(x){}}},300);return}
+  const id=e.target.id;if(id=='a'||id=='r'||id=='b'){
   if(form.type=='income'&&$('#b')){const a=+$('#a').value,r=+$('#r').value,b=+$('#b').value;
     if(id=='b'){if(a>0&&b>0)$('#r').value=+(b/a).toFixed(4)}else if(a>0&&r>0)$('#b').value=Math.round(a*r*100)/100}
   upd()}});
@@ -818,5 +919,5 @@ setInterval(rollover,30000);document.addEventListener('visibilitychange',()=>{if
 render();
 if(TG){try{TG.ready();TG.expand()}catch(e){}}
 sy(CS?'☁️':'локально: синхронизация работает только внутри Telegram');
-pull();document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});setInterval(()=>{if(!document.hidden)pull()},15000);
+pull();document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull();else if(isDirty()){clearTimeout(pushT);push()}});setInterval(()=>{if(!document.hidden)pull()},15000);
 </script></body></html>
