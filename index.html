@@ -412,19 +412,20 @@ function dash(m,c){
   const k1=prevKey(m),k2=prevKey(k1),k3=prevKey(k2),pf=[k1,k2,k3].map(monthFlow);
   const incs=pf.map(x=>x.inc).filter(x=>x>0),avgInc=incs.length?incs.reduce((a,b)=>a+b,0)/incs.length:0;
   const baseInc=isCur?Math.max(ti,avgInc):ti,usedAvg=isCur&&avgInc>ti;
-  const spent=baseInc?te/baseInc*100:0,el=frac*100,proj=isCur&&day>=3?te/frac:te;
-  const allow=isCur&&baseInc>te?(baseInc-te)/left:0;
+  const LIM=+S.limit||0,ref=LIM>0?LIM:baseInc,spent=ref?te/ref*100:0,el=frac*100,proj=isCur&&day>=3?te/frac:te;
+  const allow=isCur&&ref>te?(ref-te)/left:0;
   const prevRatio=pf[0].inc?pf[0].exp/pf[0].inc*100:null,ratio=ti?te/ti*100:0;
   const sr=saveRate(),k6=monthKeys(6,m);
-  const LIM=+S.limit||0,allowT=LIM>0?Math.max(0,(LIM-te)/left):allow;
+  const allowT=allow;
   const tDay=isCur?tile('Можно тратить в день',p(allowT),'<div class="ss">'+(LIM>0?'до лимита':'до конца месяца')+' · '+left+' дн.</div><div class="ss" style="min-height:0;margin-top:2px">в среднем тратите <b style="color:var(--tx)">'+p(day?te/day:0)+'</b> в день</div>',''):tile('Тратили в день',p(te/dim),'в среднем за месяц',spark(k6.map(k=>monthFlow(k).exp/dimOf(k))));
   const metrics=`<div class="kg">${tile('Подушка безопасности',c.avg?c.months.toFixed(1)+' мес.':'—',p(c.avg)+' расходов в мес.',spark(k6.map(cushAt)),c.avg&&c.months<3?'or':'')}${tile('Норма сбережений',sr.pct.toFixed(1).replace('-','−')+'%','≈ '+p(sr.avgNet)+' в мес.',spark(sery(k6,x=>x.inc?x.net/x.inc*100:0)))}${tile('Расходы к доходам',ratio.toFixed(0)+'%',prevRatio==null?'нет данных за прошлый месяц':(ratio>=prevRatio?'▲ ':'▼ ')+Math.abs(ratio-prevRatio).toFixed(0)+' п.п. к прошлому месяцу',spark(sery(k6,x=>x.inc?x.exp/x.inc*100:0),'var(--rd)'))}${tDay}</div>`;
   const diff=spent-el,verdict=!isCur?'Месяц завершён':diff<=0?'В рамках темпа':diff<=10?'Немного опережаете темп':'Опережаете темп';
   const vcls=!isCur?'k':diff<=0?'gr':diff<=10?'or':'rd';
-  const pace=baseInc>0?`<div class="c"><div class="hd"><h2>Темп бюджета</h2><span class="k">${isCur?'день '+day+' из '+dim:MN[+m.slice(5,7)-1]}</span></div>
+  const pace=ref>0?`<div class="c"><div class="hd"><h2>Темп бюджета</h2><span class="k">${isCur?'день '+day+' из '+dim:MN[+m.slice(5,7)-1]}</span></div>
   <div class="pbar"><i style="width:${Math.min(100,spent)}%;background:${spent>100?'var(--rd)':'var(--ac)'}"></i>${isCur?`<u style="left:${Math.min(100,el)}%"></u>`:''}</div>
-  <div class="k" style="margin:8px 0 10px">Потрачено ${spent.toFixed(0)}% ${usedAvg?'ожидаемого дохода (по среднему '+p(avgInc)+')':'доходов'}${isCur?' · прошло '+el.toFixed(0)+'% месяца':''} · <b class="${vcls}">${verdict}</b></div>
-  <div class="mini3"><div><div class="k">Потрачено</div><b>${p(te)}</b></div><div><div class="k">${isCur?'Прогноз на месяц':'Итого'}</div><b class="${proj>baseInc?'rd':''}">${p(proj)}</b></div><div><div class="k">${isCur?'Останется':'Остаток'}</div><b class="${baseInc-proj<0?'rd':'gr'}">${baseInc-proj<0?'−':''}${p(Math.abs(baseInc-proj))}</b></div></div></div>`:'';
+  <div class="k" style="margin:8px 0 10px">Потрачено ${spent.toFixed(0)}% ${LIM>0?'лимита '+p(LIM):usedAvg?'ожидаемого дохода (по среднему '+p(avgInc)+')':'доходов'}${isCur?' · прошло '+el.toFixed(0)+'% месяца':''} · <b class="${vcls}">${verdict}</b></div>
+  <div class="mini3"><div><div class="k">Потрачено</div><b>${p(te)}</b></div><div><div class="k">${isCur?'Прогноз на месяц':'Итого'}</div><b class="${proj>ref?'rd':''}">${p(proj)}</b></div><div><div class="k">${isCur?'Останется':'Остаток'}</div><b class="${ref-proj<0?'rd':'gr'}">${ref-proj<0?'−':''}${p(Math.abs(ref-proj))}</b></div></div>
+  <div class="k" style="margin-top:8px">${proj>ref?'Прогноз выше '+(LIM>0?'лимита':'дохода')+' на <b class="rd">'+p(proj-ref)+'</b>':'Прогноз ниже '+(LIM>0?'лимита':'дохода')+', запас <b class="gr">'+p(ref-proj)+'</b>'}</div></div>`:'';
   // signals
   const sg=[],E=S.tx.filter(t=>t.type=='expense'&&t.date.startsWith(m));
   if(ti>0&&te>ti)sg.push(['w','⚠️','Расходы превышают доходы на '+p(te-ti),'Месяц '+MN[+m.slice(5,7)-1]+': доходы '+p(ti)+', расходы '+p(te)]);
@@ -437,27 +438,30 @@ function dash(m,c){
   const bigT=E.filter(t=>t.amount>=Math.max(400,.2*(baseInc||0))).sort((a,b)=>b.amount-a.amount)[0];
   if(bigT)sg.push(['i','💸','Крупная трата '+p(bigT.amount),esc(bigT.cat||'')+' · '+bigT.date.slice(8)+'.'+bigT.date.slice(5,7)+(bigT.com?' · '+esc(bigT.com):'')]);
   if(isCur&&day>=20&&ts==0&&ti>0)sg.push(['i','💡','В этом месяце ещё не было переводов в сбережения','Норма сбережений в среднем '+sr.pct.toFixed(1)+'% дохода']);
-  if(isCur&&baseInc>0&&diff<=0&&te>0&&sg.length<3)sg.push(['o','✅','Вы укладываетесь в темп бюджета','Потрачено '+spent.toFixed(0)+'% при '+el.toFixed(0)+'% прошедшего месяца']);
+  if(isCur&&ref>0&&diff<=0&&te>0&&sg.length<3)sg.push(['o','✅','Вы укладываетесь в темп бюджета','Потрачено '+spent.toFixed(0)+'% при '+el.toFixed(0)+'% прошедшего месяца']);
   const sgh=`<div class="c"><h2>Сигналы</h2>${(sg.length?sg.slice(0,4):[['o','✅','Тревожных сигналов нет','Все показатели в норме']]).map(s=>`<div class="sg ${s[0]}"><span class="sgi">${s[1]}</span><div><b>${s[2]}</b><div class="k">${s[3]}</div></div></div>`).join('')}</div>`;
   const PX=S.tx.filter(t=>t.type=='expense'&&t.date.startsWith(k1)),pdim=dimOf(k1),prevTot=PX.reduce((s,t)=>s+t.amount,0),prevSame=PX.filter(t=>+t.date.slice(8)<=day).reduce((s,t)=>s+t.amount,0),avgNow=day?te/day:0,avgPrev=prevTot/pdim,pn=MN[+k1.slice(5,7)-1];
   let pm;
-  if(prevTot>0){
-    const df=te-prevSame,pc=prevSame>0?df/prevSame*100:0,mx2=Math.max(te,prevSame,1),good=df<=0;
-    const vt=Math.abs(pc)<1?'Расходы на уровне прошлого месяца':'Тратите на <b class="'+(good?'gr':'rd')+'">'+Math.abs(pc).toFixed(0)+'% '+(good?'меньше':'больше')+'</b>, чем за тот же срок прошлого месяца';
+  if(prevTot>0||LIM>0){
+    const limPace=LIM>0?LIM*(isCur?frac:1):0,lp=te-limPace,df=te-prevSame,pc=prevSame>0?df/prevSame*100:0,mx2=Math.max(te,prevTot>0?prevSame:0,limPace,1);
+    const l1=LIM>0?(Math.abs(lp)<1?'Расходы идут вровень с темпом лимита':'Относительно лимита вы <b class="'+(lp<=0?'gr':'rd')+'">'+(lp<=0?'экономите ':'перерасходуете ')+p(Math.abs(lp))+'</b>'+(isCur?' к '+day+'-му числу':'')):'';
+    const l2=prevTot>0?(Math.abs(pc)<1?'К прошлому месяцу: на том же уровне':'К прошлому месяцу: <b class="'+(df<=0?'gr':'rd')+'">'+Math.abs(pc).toFixed(0)+'% '+(df<=0?'меньше':'больше')+'</b> за тот же срок'):'';
     pm=`<div class="c"><div class="hd"><h2>Темп месяца</h2><span class="k">${isCur?'день '+day+' из '+dim:MN[+m.slice(5,7)-1]}</span></div>
-  <div class="k" style="margin-bottom:10px">${vt}</div>
+  <div class="k" style="margin-bottom:10px">${[l1,l2].filter(Boolean).join('<br>')}</div>
   <div class="b-lr"><span class="b-ln">Этот месяц${isCur?' · по '+day+'-е число':''}</span><b>${p(te)}</b></div><div class="bt"><div class="bar" style="width:${te/mx2*100}%"></div></div>
-  <div class="b-lr"><span class="b-ln">${pn} · за тот же срок</span><b>${p(prevSame)}</b></div><div class="bt"><div class="bar" style="width:${prevSame/mx2*100}%;background:var(--barc)"></div></div>
-  <div class="mini3" style="margin-top:12px"><div><div class="k">В день сейчас</div><b>${p(avgNow)}</b></div><div><div class="k">В день, ${MS(k1)}</div><b>${p(avgPrev)}</b></div><div><div class="k">${isCur?'Прогноз на месяц':'Итого за месяц'}</div><b class="${proj>prevTot?'rd':'gr'}">${p(proj)}</b></div></div>
-  <div class="k" style="margin-top:8px">Итого за ${pn.toLowerCase()}: ${p(prevTot)}</div></div>`}
-  else pm=`<div class="c"><h2>Темп месяца</h2><div class="k">Нет данных за прошлый месяц для сравнения.</div></div>`;
+  ${LIM>0?`<div class="b-lr"><span class="b-ln">По лимиту · равномерный темп</span><b>${p(limPace)}</b></div><div class="bt"><div class="bar" style="width:${limPace/mx2*100}%;background:var(--c3)"></div></div>`:''}
+  ${prevTot>0?`<div class="b-lr"><span class="b-ln">${pn} · за тот же срок</span><b>${p(prevSame)}</b></div><div class="bt"><div class="bar" style="width:${prevSame/mx2*100}%;background:var(--barc)"></div></div>`:''}
+  <div class="mini3" style="margin-top:12px"><div><div class="k">В день сейчас</div><b>${p(avgNow)}</b></div><div><div class="k">${LIM>0?'В день по лимиту':'В день, '+MS(k1)}</div><b>${p(LIM>0?LIM/dim:avgPrev)}</b></div><div><div class="k">${isCur?'Прогноз на месяц':'Итого за месяц'}</div><b class="${(LIM>0?proj>LIM:proj>prevTot)?'rd':'gr'}">${p(proj)}</b></div></div>
+  <div class="k" style="margin-top:8px">${LIM>0?(proj>LIM?'Прогноз выше лимита на <b class="rd">'+p(proj-LIM)+'</b>':'Прогноз ниже лимита, запас <b class="gr">'+p(LIM-proj)+'</b>'):''}${LIM>0&&prevTot>0?' · ':''}${prevTot>0?'Итого за '+pn.toLowerCase()+': '+p(prevTot):''}</div></div>`}
+  else pm=`<div class="c"><h2>Темп месяца</h2><div class="k">Нет данных за прошлый месяц для сравнения. Установите лимит в настройках, чтобы видеть темп относительно него.</div></div>`;
   if(LIM>0){
     const usedP=te/LIM*100,remain=LIM-te,over=remain<0,col=over?'var(--rd)':usedP>85?'var(--or)':'var(--ac)',cl=over?'rd':usedP>85?'or':'gr';
     pm+=`<div class="c"><div class="hd"><h2>Лимит расходов</h2><span class="k">${p(LIM)} в месяц</span></div>
   <div class="pbar"><i style="width:${Math.min(100,usedP)}%;background:${col}"></i>${isCur?`<u style="left:${Math.min(100,el)}%"></u>`:''}</div>
   <div class="k" style="margin:8px 0 10px">Потрачено ${usedP.toFixed(0)}% лимита${isCur?' · прошло '+el.toFixed(0)+'% месяца':''} · <b class="${cl}">${over?'Лимит превышен':usedP>85?'Почти исчерпан':'В пределах лимита'}</b></div>
   <div class="mini3"><div><div class="k">Потрачено</div><b>${p(te)}</b></div><div><div class="k">${over?'Превышение':'Осталось'}</div><b class="${over?'rd':'gr'}">${p(Math.abs(remain))}</b></div><div><div class="k">${isCur?'Прогноз на месяц':'Итого'}</div><b class="${proj>LIM?'rd':''}">${p(proj)}</b></div></div>
-  ${isCur&&!over?`<div class="k" style="margin-top:8px">Можно тратить ${p(remain/left)} в день до конца месяца</div>`:''}</div>`}
+  <div class="k" style="margin-top:8px">Прогноз на месяц ${p(proj)}: <b class="${proj>LIM?'rd':'gr'}">${proj>LIM?'выше лимита на '+p(proj-LIM):'в пределах лимита, запас '+p(LIM-proj)}</b></div>
+  ${isCur&&!over?`<div class="k" style="margin-top:4px">Можно тратить ${p(remain/left)} в день до конца месяца</div>`:''}</div>`}
   return [metrics,pace,pm,sgh]}
 function home(){
   const c=calc(),m=hm,mt=S.tx.filter(t=>t.date.startsWith(m));const D=dash(m,c);
